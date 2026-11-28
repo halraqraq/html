@@ -69,7 +69,7 @@
   <nav class="navbar">
     <a href="campus-tours.html">Universities</a>
     <a href="index.html">Home</a>
-    <a href="#">More</a>
+    <a href="more.html">More</a>
   </nav>
 
   <script>
@@ -271,6 +271,16 @@
     }
 
     renderDeadlines();
+  </script>
+
+  <style>
+    body.dark-mode { background-color: #121212 !important; color: #f1f3f5 !important; }
+    body.dark-mode .deadline-card, body.dark-mode .empty-state { background-color: #1e1e24 !important; color: #f1f3f5 !important; border-color: #2b2d42 !important; }
+    body.dark-mode .uni-name, body.dark-mode .date-value { color: #ffffff !important; }
+    body.dark-mode .date-box { background-color: #2b2d42 !important; border-color: #3a3d56 !important; }
+  </style>
+  <script>
+    if (localStorage.getItem('pathFinderDark') === 'true') document.body.classList.add('dark-mode');
   </script>
 
 </body>
