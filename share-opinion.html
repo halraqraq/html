@@ -24,140 +24,23 @@
     .navbar { background-color: #d90429; height: 60px; display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: auto; position: sticky; bottom: 0; z-index: 100; }
     .navbar a { color: white; text-decoration: none; font-size: 14px; font-weight: 600; opacity: 0.9; }
 
-    /* ستايل القائمة المنسدلة الكشخة */
-    select.native-hidden-select {
-      display: none !important;
-    }
-
-    .fancy-dd-wrap {
-      position: relative;
-      width: 100%;
-    }
-
-    .fancy-dd-btn {
-      background: #ffffff;
-      color: #2b2d42;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      border: 1.5px solid #dee2e6;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-
-    .fancy-dd-btn:hover,
-    .fancy-dd-wrap.open .fancy-dd-btn {
-      border-color: #d90429;
-    }
-
-    .fancy-dd-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
-
-    .fancy-dd-icon {
-      font-size: 11px;
-      color: #d90429;
-      transition: transform 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .fancy-dd-wrap.open .fancy-dd-icon {
-      transform: rotate(180deg);
-    }
-
-    .fancy-dd-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
-      border: 1px solid #edf2f4;
-      z-index: 9999;
-      overflow: hidden;
-      animation: ddPop 0.16s ease-out;
-    }
-
-    .fancy-dd-wrap.open .fancy-dd-menu {
-      display: block;
-    }
-
-    @keyframes ddPop {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fancy-dd-search-box {
-      padding: 10px;
-      background: #f8f9fa;
-      border-bottom: 1px solid #edf2f4;
-    }
-
-    .fancy-dd-search {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #dee2e6;
-      font-size: 13px;
-      outline: none;
-      color: #2b2d42;
-    }
-
-    .fancy-dd-search:focus {
-      border-color: #d90429;
-    }
-
-    .fancy-dd-list {
-      max-height: 250px;
-      overflow-y: auto;
-      list-style: none;
-      margin: 0;
-      padding: 6px;
-    }
-
-    .fancy-dd-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .fancy-dd-list::-webkit-scrollbar-thumb {
-      background: #d0d7de;
-      border-radius: 10px;
-    }
-
-    .fancy-dd-item {
-      padding: 9px 12px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #2b2d42;
-      cursor: pointer;
-      transition: 0.15s;
-      margin-bottom: 2px;
-      line-height: 1.4;
-    }
-
-    .fancy-dd-item:hover {
-      background: #fff0f3;
-      color: #d90429;
-      padding-left: 16px;
-    }
-
-    .fancy-dd-item.active {
-      background: linear-gradient(135deg, #ef233c, #d90429);
-      color: #ffffff;
-      font-weight: 700;
-    }
+    select.native-hidden-select { display: none !important; }
+    .fancy-dd-wrap { position: relative; width: 100%; }
+    .fancy-dd-btn { background: #ffffff; color: #2b2d42; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; border: 1.5px solid #dee2e6; transition: all 0.2s ease; user-select: none; }
+    .fancy-dd-btn:hover, .fancy-dd-wrap.open .fancy-dd-btn { border-color: #d90429; }
+    .fancy-dd-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .fancy-dd-icon { font-size: 11px; color: #d90429; transition: transform 0.25s ease; flex-shrink: 0; }
+    .fancy-dd-wrap.open .fancy-dd-icon { transform: rotate(180deg); }
+    .fancy-dd-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 100%; background: #ffffff; border-radius: 18px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18); border: 1px solid #edf2f4; z-index: 9999; overflow: hidden; animation: ddPop 0.16s ease-out; }
+    .fancy-dd-wrap.open .fancy-dd-menu { display: block; }
+    @keyframes ddPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .fancy-dd-search-box { padding: 10px; background: #f8f9fa; border-bottom: 1px solid #edf2f4; }
+    .fancy-dd-search { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid #dee2e6; font-size: 13px; outline: none; color: #2b2d42; }
+    .fancy-dd-search:focus { border-color: #d90429; }
+    .fancy-dd-list { max-height: 250px; overflow-y: auto; list-style: none; margin: 0; padding: 6px; }
+    .fancy-dd-item { padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500; color: #2b2d42; cursor: pointer; transition: 0.15s; margin-bottom: 2px; line-height: 1.4; }
+    .fancy-dd-item:hover { background: #fff0f3; color: #d90429; padding-left: 16px; }
+    .fancy-dd-item.active { background: linear-gradient(135deg, #ef233c, #d90429); color: #ffffff; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -170,6 +53,11 @@
 
   <main class="container">
     <form class="form-card" onsubmit="saveOpinion(event)">
+      <div class="field-group">
+        <label for="opUni">University (الجامعة)</label>
+        <select id="opUni" class="form-select" required></select>
+      </div>
+
       <div class="field-group">
         <label for="opMajor">Major (التخصص)</label>
         <select id="opMajor" class="form-select" required></select>
@@ -220,6 +108,25 @@
   </nav>
 
   <script>
+    const allBahrainUniversities = [
+      "University of Bahrain (UOB)",
+      "Bahrain Polytechnic",
+      "University of Technology Bahrain (UTB)",
+      "Arabian Gulf University (AGU)",
+      "RCSI Bahrain (Royal College of Surgeons in Ireland)",
+      "American University of Bahrain (AUBH)",
+      "Applied Science University (ASU)",
+      "Ahlia University",
+      "Kingdom University (KU)",
+      "Gulf University",
+      "British University of Bahrain (BUB)",
+      "Arab Open University (AOU)",
+      "Royal University for Women (RUW)",
+      "University College of Bahrain (UCB)",
+      "Bahrain Institute of Banking and Finance (BIBF)",
+      "Bahrain Teacher College (BTC)"
+    ];
+
     const allBahrainMajors = [
       "Business Informatics (معلوماتية الأعمال)",
       "Computer Science (علوم الحاسوب)",
@@ -292,6 +199,14 @@
       "Tourism (السياحة)"
     ];
 
+    const uniSelect = document.getElementById('opUni');
+    allBahrainUniversities.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u;
+      opt.textContent = u;
+      uniSelect.appendChild(opt);
+    });
+
     const majorSelect = document.getElementById('opMajor');
     allBahrainMajors.forEach(major => {
       const opt = document.createElement('option');
@@ -303,6 +218,7 @@
     function saveOpinion(e) {
       e.preventDefault();
       const newOpinion = {
+        uni: document.getElementById('opUni').value,
         major: document.getElementById('opMajor').value,
         status: document.getElementById('opStatus').value,
         year: document.getElementById('opYear').value.trim() || '2026',
@@ -318,7 +234,6 @@
       window.location.href = 'opinions.html';
     }
 
-    // تحويل قائمتي التخصص والحالة إلى القائمة الكشخة
     function upgradeDropdown(selectId, withSearch) {
       const targetSelect = document.getElementById(selectId);
       if (!targetSelect) return;
@@ -338,7 +253,7 @@
       const menu = document.createElement('div');
       menu.className = 'fancy-dd-menu';
       menu.innerHTML = `
-        ${withSearch ? `<div class="fancy-dd-search-box"><input type="text" class="fancy-dd-search" placeholder="Search major..."></div>` : ''}
+        ${withSearch ? `<div class="fancy-dd-search-box"><input type="text" class="fancy-dd-search" placeholder="Search..."></div>` : ''}
         <ul class="fancy-dd-list"></ul>
       `;
 
@@ -393,6 +308,7 @@
       document.querySelectorAll('.fancy-dd-wrap').forEach(w => w.classList.remove('open'));
     });
 
+    upgradeDropdown('opUni', true);
     upgradeDropdown('opMajor', true);
     upgradeDropdown('opStatus', false);
   </script>
@@ -431,6 +347,6 @@
   <script>
     if (localStorage.getItem('pathFinderDark') === 'true') document.body.classList.add('dark-mode');
   </script>
-<script src="lang.js"></script>
+  <script src="lang.js"></script>
 </body>
 </html>
