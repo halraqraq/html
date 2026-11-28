@@ -26,7 +26,7 @@
     .q-text { font-size: 16.5px; font-weight: 700; color: #2b2d42; line-height: 1.45; }
 
     .options-list { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { background: #f8f9fa; border: 1.5px solid #e9ecef; border-radius: 16px; padding: 14px 16px; text-align: left; font-size: 13.5px; font-weight: 600; color: #2b2d42; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; line-height: 1.4; }
+    .option-btn { background: #f8f9fa; border: 1.5px solid #e9ecef; border-radius: 16px; padding: 14px 16px; text-align: start; font-size: 13.5px; font-weight: 600; color: #2b2d42; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; line-height: 1.45; }
     .option-btn:hover { border-color: #d90429; background: #fff0f3; transform: translateY(-1px); }
     .option-btn.selected { background: linear-gradient(135deg, #ef233c, #d90429); color: #ffffff; border-color: #d90429; box-shadow: 0 4px 12px rgba(217, 4, 41, 0.22); }
     .opt-letter { width: 26px; height: 26px; border-radius: 50%; background: #ffffff; color: #d90429; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #dee2e6; }
@@ -98,491 +98,493 @@
   </nav>
 
   <script>
-    // 30 Diverse Questions covering 12 academic/career dimensions
+    const isAr = localStorage.getItem('pathFinderLang') === 'ar';
+
+    // 30 Bilingual Questions (EN + AR)
     const questions = [
       {
-        cat: "1. Problem Solving",
-        q: "When you face a complex problem, what is your natural first instinct?",
+        cat: isAr ? "1. حل المشكلات" : "1. Problem Solving",
+        q: isAr ? "عندما تواجه مشكلة معقدة، ما هو رد فعلك الطبيعي الأول؟" : "When you face a complex problem, what is your natural first instinct?",
         opts: [
-          { text: "Write code, automate a tool, or look for a digital/tech solution.", w: { tech: 3, data: 2, binf: 2 } },
-          { text: "Analyze numbers, patterns, probabilities, and financial impact.", w: { fin: 3, data: 3, binf: 1 } },
-          { text: "Break it into physical components, systems, or structural designs.", w: { eng: 3, arch: 2 } },
-          { text: "Discuss it with people, understand human needs, and organize a team.", w: { biz: 3, hum: 2, law: 1 } }
+          { text: isAr ? "كتابة كود برمجي أو البحث عن حل تقني ورقمي ذكي." : "Write code, automate a tool, or look for a digital/tech solution.", w: { tech: 3, data: 2, binf: 2 } },
+          { text: isAr ? "تحليل الأرقام والاحتمالات والنتائج المالية بدقة." : "Analyze numbers, patterns, probabilities, and financial impact.", w: { fin: 3, data: 3, binf: 1 } },
+          { text: isAr ? "تفكيك المشكلة إلى مكونات هندسية أو تصاميم هيكلية." : "Break it into physical components, systems, or structural designs.", w: { eng: 3, arch: 2 } },
+          { text: isAr ? "مناقشتها مع الآخرين، فهم احتياجات الناس، وتنظيم فريق عمل." : "Discuss it with people, understand human needs, and organize a team.", w: { biz: 3, hum: 2, law: 1 } }
         ]
       },
       {
-        cat: "2. School Subjects",
-        q: "Which high school subject did you enjoy or excel in the most?",
+        cat: isAr ? "2. المواد الدراسية" : "2. School Subjects",
+        q: isAr ? "أي من المواد الدراسية التالية كنت تستمتع بها أو تتفوق فيها أكثر؟" : "Which high school subject did you enjoy or excel in the most?",
         opts: [
-          { text: "Computer Science, IT, or Robotics.", w: { tech: 3, binf: 2, eng: 1 } },
-          { text: "Biology, Chemistry, and Human Anatomy.", w: { med: 3, sci: 3 } },
-          { text: "Physics and Advanced Mathematics.", w: { eng: 3, sci: 2, tech: 1, fin: 1 } },
-          { text: "Languages, History, Islamic/Social Studies, or Arts.", w: { hum: 3, law: 2, meda: 2, design: 2 } }
+          { text: isAr ? "علوم الحاسوب، تقنية المعلومات، أو الروبوتات." : "Computer Science, IT, or Robotics.", w: { tech: 3, binf: 2, eng: 1 } },
+          { text: isAr ? "الأحياء، الكيمياء، وتشريح جسم الإنسان." : "Biology, Chemistry, and Human Anatomy.", w: { med: 3, sci: 3 } },
+          { text: isAr ? "الفيزياء والرياضيات المتقدمة." : "Physics and Advanced Mathematics.", w: { eng: 3, sci: 2, tech: 1, fin: 1 } },
+          { text: isAr ? "اللغات، التاريخ، الدراسات الاجتماعية/الإسلامية، أو الفنون." : "Languages, History, Islamic/Social Studies, or Arts.", w: { hum: 3, law: 2, meda: 2, design: 2 } }
         ]
       },
       {
-        cat: "3. Work Environment",
-        q: "Picture your ideal daily workplace 5 years after graduation:",
+        cat: isAr ? "3. بيئة العمل" : "3. Work Environment",
+        q: isAr ? "تخيّل مكان عملك اليومي المثالي بعد 5 سنوات من التخرج:" : "Picture your ideal daily workplace 5 years after graduation:",
         opts: [
-          { text: "A modern tech hub, software company, or remote digital workspace.", w: { tech: 3, binf: 2, data: 2 } },
-          { text: "A hospital, clinic, rehabilitation center, or medical laboratory.", w: { med: 3, sci: 1 } },
-          { text: "A corporate tower, bank, trading floor, or executive boardroom.", w: { fin: 3, biz: 3, binf: 1 } },
-          { text: "An engineering site, architecture studio, or creative production set.", w: { eng: 2, arch: 3, design: 2, meda: 2 } }
+          { text: isAr ? "شركة تقنية حديثة، مركز برمجيات، أو بيئة عمل رقمية مرنة." : "A modern tech hub, software company, or remote digital workspace.", w: { tech: 3, binf: 2, data: 2 } },
+          { text: isAr ? "مستشفى، عيادة طبية، مركز تأهيل، أو مختبر تحاليل." : "A hospital, clinic, rehabilitation center, or medical laboratory.", w: { med: 3, sci: 1 } },
+          { text: isAr ? "برج شركات، بنك، قاعة تداول مالي، أو مكتب إداري." : "A corporate tower, bank, trading floor, or executive boardroom.", w: { fin: 3, biz: 3, binf: 1 } },
+          { text: isAr ? "موقع هندسي، استوديو عمارة وتصميم، أو موقع تصوير وإنتاج." : "An engineering site, architecture studio, or creative production set.", w: { eng: 2, arch: 3, design: 2, meda: 2 } }
         ]
       },
       {
-        cat: "4. Technology & Business",
-        q: "How do you feel about combining technology with business management?",
+        cat: isAr ? "4. التقنية وإدارة الأعمال" : "4. Technology & Business",
+        q: isAr ? "ما رأيك في الدمج بين تقنية المعلومات وإدارة الأعمال؟" : "How do you feel about combining technology with business management?",
         opts: [
-          { text: "Love it! I want to bridge IT systems with business strategy.", w: { binf: 4, biz: 2, data: 2 } },
-          { text: "I prefer pure deep coding, cybersecurity, and software engineering.", w: { tech: 4, data: 1 } },
-          { text: "I prefer pure business, leadership, finance, and entrepreneurship.", w: { biz: 3, fin: 3 } },
-          { text: "Neither—I prefer healthcare, engineering, law, or creative arts.", w: { med: 1, eng: 1, law: 1, design: 1 } }
+          { text: isAr ? "أعشق ذلك! أريد الربط بين الأنظمة التقنية واستراتيجيات الأعمال." : "Love it! I want to bridge IT systems with business strategy.", w: { binf: 4, biz: 2, data: 2 } },
+          { text: isAr ? "أفضل التعمق في البرمجة البحتة والأمن السيبراني وهندسة البرمجيات." : "I prefer pure deep coding, cybersecurity, and software engineering.", w: { tech: 4, data: 1 } },
+          { text: isAr ? "أفضل إدارة الأعمال البحتة، القيادة، المالية، وريادة الأعمال." : "I prefer pure business, leadership, finance, and entrepreneurship.", w: { biz: 3, fin: 3 } },
+          { text: isAr ? "لا هذا ولا ذاك—أميل أكثر للطب، الهندسة، القانون، أو الفنون." : "Neither—I prefer healthcare, engineering, law, or creative arts.", w: { med: 1, eng: 1, law: 1, design: 1 } }
         ]
       },
       {
-        cat: "5. Creativity vs Logic",
-        q: "Which statement describes your brain better?",
+        cat: isAr ? "5. الإبداع أم المنطق" : "5. Creativity vs Logic",
+        q: isAr ? "أي عبارة تصف طريقة تفكيرك بشكل أدق؟" : "Which statement describes your brain better?",
         opts: [
-          { text: "Visual & Aesthetic: I notice colors, layouts, spaces, and artistic details.", w: { design: 4, arch: 3, meda: 2 } },
-          { text: "Analytical & Logical: I love algorithms, equations, and structured systems.", w: { tech: 3, eng: 2, data: 3, sci: 2 } },
-          { text: "Persuasive & Verbal: I love debating, writing, presenting, and negotiating.", w: { law: 4, meda: 3, biz: 2, hum: 2 } },
-          { text: "Empathetic & Caring: I feel fulfilled when directly helping people heal or learn.", w: { med: 3, hum: 3 } }
+          { text: isAr ? "بصري وجمالي: ألاحظ الألوان، التنسيق، المساحات، والتفاصيل الفنية." : "Visual & Aesthetic: I notice colors, layouts, spaces, and artistic details.", w: { design: 4, arch: 3, meda: 2 } },
+          { text: isAr ? "تحليلي ومنطقي: أحب الخوارزميات، المعادلات، والأنظمة المنظمة." : "Analytical & Logical: I love algorithms, equations, and structured systems.", w: { tech: 3, eng: 2, data: 3, sci: 2 } },
+          { text: isAr ? "إقناعي وخطابي: أحب النقاش، الكتابة، الإلقاء، والتفاوض." : "Persuasive & Verbal: I love debating, writing, presenting, and negotiating.", w: { law: 4, meda: 3, biz: 2, hum: 2 } },
+          { text: isAr ? "إنساني ومتعاطف: أشعر بالسعادة عند مساعدة الناس على الشفاء أو التعلم." : "Empathetic & Caring: I feel fulfilled when directly helping people heal or learn.", w: { med: 3, hum: 3 } }
         ]
       },
       {
-        cat: "6. Helping People",
-        q: "If you could improve society in one major way, what would you choose?",
+        cat: isAr ? "6. خدمة المجتمع" : "6. Helping People",
+        q: isAr ? "لو أتيحت لك الفرصة لتطوير المجتمع في مجال واحد، ماذا ستختار؟" : "If you could improve society in one major way, what would you choose?",
         opts: [
-          { text: "Saving lives, treating patients, and advancing medical care.", w: { med: 4, sci: 1 } },
-          { text: "Defending justice, human rights, and legal fairness.", w: { law: 4, hum: 1 } },
-          { text: "Building smart cities, sustainable energy, and modern infrastructure.", w: { eng: 3, arch: 3, sci: 1 } },
-          { text: "Educating future generations and inspiring young minds.", w: { hum: 4 } }
+          { text: isAr ? "إنقاذ الأرواح، علاج المرضى، وتطوير الرعاية الصحية." : "Saving lives, treating patients, and advancing medical care.", w: { med: 4, sci: 1 } },
+          { text: isAr ? "الدفاع عن العدالة، الحقوق، وسيادة القانون." : "Defending justice, human rights, and legal fairness.", w: { law: 4, hum: 1 } },
+          { text: isAr ? "بناء مدن ذكية، طاقة مستدامة، وبنية تحتية حديثة." : "Building smart cities, sustainable energy, and modern infrastructure.", w: { eng: 3, arch: 3, sci: 1 } },
+          { text: isAr ? "تعليم الأجيال القادمة وإلهام العقول الشابة." : "Educating future generations and inspiring young minds.", w: { hum: 4 } }
         ]
       },
       {
-        cat: "7. Data & Numbers",
-        q: "When you look at spreadsheets, charts, or statistics, how do you react?",
+        cat: isAr ? "7. البيانات والأرقام" : "7. Data & Numbers",
+        q: isAr ? "عندما تنظر إلى الجداول، الرسوم البيانية، أو الإحصاءات، كيف تتفاعل معها؟" : "When you look at spreadsheets, charts, or statistics, how do you react?",
         opts: [
-          { text: "Excited—I enjoy uncovering hidden trends and predicting outcomes.", w: { data: 4, fin: 3, binf: 2 } },
-          { text: "Comfortable—especially when tracking budgets, profits, and investments.", w: { fin: 4, biz: 2 } },
-          { text: "Neutral—I only use math when calculating engineering or scientific formulas.", w: { eng: 2, sci: 3 } },
-          { text: "I try to avoid heavy numbers and prefer words, visuals, or hands-on care.", w: { meda: 2, design: 2, law: 2, hum: 2 } }
+          { text: isAr ? "أتحمس—أستمتع باكتشاف الأنماط الخفية وتوقع النتائج المستقبلية." : "Excited—I enjoy uncovering hidden trends and predicting outcomes.", w: { data: 4, fin: 3, binf: 2 } },
+          { text: isAr ? "أرتاح لها—خاصة عند متابعة الميزانيات، الأرباح، والاستثمارات." : "Comfortable—especially when tracking budgets, profits, and investments.", w: { fin: 4, biz: 2 } },
+          { text: isAr ? "عادي—أستخدم الرياضيات فقط في المعادلات الهندسية أو العلمية." : "Neutral—I only use math when calculating engineering or scientific formulas.", w: { eng: 2, sci: 3 } },
+          { text: isAr ? "أتجنب الأرقام الكثيرة وأفضل الكلمات، الصور، أو التعامل المباشر." : "I try to avoid heavy numbers and prefer words, visuals, or hands-on care.", w: { meda: 2, design: 2, law: 2, hum: 2 } }
         ]
       },
       {
-        cat: "8. Hands-On Building",
-        q: "What kind of project would you enjoy building from scratch?",
+        cat: isAr ? "8. البناء والتنفيذ" : "8. Hands-On Building",
+        q: isAr ? "ما نوع المشروع الذي تستمتع ببنائه من الصفر؟" : "What kind of project would you enjoy building from scratch?",
         opts: [
-          { text: "A mobile app, website, video game, or AI chatbot.", w: { tech: 4, binf: 2 } },
-          { text: "A robot, drone, electric circuit, or mechanical engine.", w: { eng: 4 } },
-          { text: "A 3D architectural model of a villa, mall, or interior space.", w: { arch: 4, design: 2 } },
-          { text: "A brand identity, short film, animation, or social media campaign.", w: { design: 3, meda: 4, biz: 1 } }
+          { text: isAr ? "تطبيق هاتف، موقع إلكتروني، لعبة، أو روبوت ذكاء اصطناعي." : "A mobile app, website, video game, or AI chatbot.", w: { tech: 4, binf: 2 } },
+          { text: isAr ? "روبوت، طائرة درون، دائرة كهربائية، أو محرك ميكانيكي." : "A robot, drone, electric circuit, or mechanical engine.", w: { eng: 4 } },
+          { text: isAr ? "مجسم معماري ثلاثي الأبعاد لفيلا، مجمع، أو تصميم داخلي." : "A 3D architectural model of a villa, mall, or interior space.", w: { arch: 4, design: 2 } },
+          { text: isAr ? "هوية بصرية، فيلم قصير، رسوم متحركة، أو حملة إعلامية." : "A brand identity, short film, animation, or social media campaign.", w: { design: 3, meda: 4, biz: 1 } }
         ]
       },
       {
-        cat: "9. Risk & Security",
-        q: "Which high-stakes responsibility sounds most thrilling to you?",
+        cat: isAr ? "9. المسؤولية والتحدي" : "9. Risk & Security",
+        q: isAr ? "أي مسؤولية عالية المستوى تبدو أكثر إثارة بالنسبة لك؟" : "Which high-stakes responsibility sounds most thrilling to you?",
         opts: [
-          { text: "Protecting banks and governments from hackers and cyber attacks.", w: { tech: 4, binf: 1 } },
-          { text: "Making split-second clinical decisions in an emergency room.", w: { med: 4 } },
-          { text: "Managing multi-million dinar investment portfolios and Islamic banking.", w: { fin: 4, biz: 2 } },
-          { text: "Arguing a major case in court or drafting international contracts.", w: { law: 4 } }
+          { text: isAr ? "حماية البنوك والمؤسسات من الاختراقات والهجمات السيبرانية." : "Protecting banks and governments from hackers and cyber attacks.", w: { tech: 4, binf: 1 } },
+          { text: isAr ? "اتخاذ قرارات طبية حاسمة لإنقاذ حياة مريض في الطوارئ." : "Making split-second clinical decisions in an emergency room.", w: { med: 4 } },
+          { text: isAr ? "إدارة محافظ استثمارية بملايين الدنانير والتمويل الإسلامي." : "Managing multi-million dinar investment portfolios and Islamic banking.", w: { fin: 4, biz: 2 } },
+          { text: isAr ? "المرافعة في قضايا كبرى أمام المحاكم أو صياغة العقود الدولية." : "Arguing a major case in court or drafting international contracts.", w: { law: 4 } }
         ]
       },
       {
-        cat: "10. Communication Style",
-        q: "How do you prefer to express your ideas?",
+        cat: isAr ? "10. أسلوب التواصل" : "10. Communication Style",
+        q: isAr ? "كيف تفضل التعبير عن أفكارك وإيصالها للآخرين؟" : "How do you prefer to express your ideas?",
         opts: [
-          { text: "Through videos, photography, podcasts, journalism, or public speaking.", w: { meda: 4, hum: 1 } },
-          { text: "Through clean graphics, typography, illustrations, or fashion.", w: { design: 4 } },
-          { text: "Through structured business pitches, marketing plans, and negotiations.", w: { biz: 3, binf: 2, law: 1 } },
-          { text: "Through technical documentation, blueprints, or scientific reports.", w: { eng: 2, tech: 2, sci: 2 } }
+          { text: isAr ? "عبر الفيديو، التصوير، البودكاست، الصحافة، أو التحدث أمام الجمهور." : "Through videos, photography, podcasts, journalism, or public speaking.", w: { meda: 4, hum: 1 } },
+          { text: isAr ? "عبر التصاميم الجرافيكية، الخطوط، الرسوم، أو تصميم الأزياء." : "Through clean graphics, typography, illustrations, or fashion.", w: { design: 4 } },
+          { text: isAr ? "عبر عروض الأعمال، خطط التسويق، والتفاوض التجاري." : "Through structured business pitches, marketing plans, and negotiations.", w: { biz: 3, binf: 2, law: 1 } },
+          { text: isAr ? "عبر التقارير الفنية، المخططات الهندسية، أو الأبحاث العلمية." : "Through technical documentation, blueprints, or scientific reports.", w: { eng: 2, tech: 2, sci: 2 } }
         ]
       },
       {
-        cat: "11. Lab & Research",
-        q: "How would you feel about spending hours in a laboratory?",
+        cat: isAr ? "11. المختبرات والأبحاث" : "11. Lab & Research",
+        q: isAr ? "ما شعورك تجاه قضاء ساعات طويلة في المختبر؟" : "How would you feel about spending hours in a laboratory?",
         opts: [
-          { text: "Great, if it's a medical, pharmaceutical, or biology/chemistry lab.", w: { med: 3, sci: 4 } },
-          { text: "Great, if it's a computer networking, AI, or hardware lab.", w: { tech: 3, eng: 2 } },
-          { text: "Great, if it's a mechanical, chemical, or electrical testing workshop.", w: { eng: 4, sci: 1 } },
-          { text: "Not for me—I prefer offices, studios, classrooms, or outdoor sites.", w: { biz: 2, law: 2, hum: 2, design: 2 } }
+          { text: isAr ? "ممتاز، إذا كان مختبراً طبياً، صيدلانياً، أو للأحياء والكيمياء." : "Great, if it's a medical, pharmaceutical, or biology/chemistry lab.", w: { med: 3, sci: 4 } },
+          { text: isAr ? "ممتاز، إذا كان مختبر شبكات حاسوب، ذكاء اصطناعي، أو برمجة." : "Great, if it's a computer networking, AI, or hardware lab.", w: { tech: 3, eng: 2 } },
+          { text: isAr ? "ممتاز، إذا كان ورشة هندسة ميكانيكية، كيميائية، أو كهربائية." : "Great, if it's a mechanical, chemical, or electrical testing workshop.", w: { eng: 4, sci: 1 } },
+          { text: isAr ? "ليس لي—أفضل المكاتب، الاستوديوهات، الفصول، أو المواقع الميدانية." : "Not for me—I prefer offices, studios, classrooms, or outdoor sites.", w: { biz: 2, law: 2, hum: 2, design: 2 } }
         ]
       },
       {
-        cat: "12. Leadership & Management",
-        q: "In a group project, what role do you naturally take?",
+        cat: isAr ? "12. القيادة والعمل الجماعي" : "12. Leadership & Management",
+        q: isAr ? "في المشاريع الجماعية، ما الدور الذي تتولاه بشكل طبيعي؟" : "In a group project, what role do you naturally take?",
         opts: [
-          { text: "The Project Manager who coordinates people, timelines, and goals.", w: { biz: 4, binf: 3 } },
-          { text: "The Technical Lead who builds the core system or solves the hardest bug.", w: { tech: 3, eng: 3, data: 2 } },
-          { text: "The Designer/Presenter who makes the slides, visuals, and pitch shine.", w: { design: 3, meda: 3 } },
-          { text: "The Researcher who verifies all facts, rules, and details.", w: { law: 2, sci: 2, fin: 2, hum: 2 } }
+          { text: isAr ? "مدير المشروع الذي ينسق الفريق والجدول الزمني والأهداف." : "The Project Manager who coordinates people, timelines, and goals.", w: { biz: 4, binf: 3 } },
+          { text: isAr ? "المسؤول التقني الذي يبني النظام الأساسي ويحل أعقد المشاكل." : "The Technical Lead who builds the core system or solves the hardest bug.", w: { tech: 3, eng: 3, data: 2 } },
+          { text: isAr ? "المصمم أو المتحدث الذي يجهز العرض البصري ويشرح الفكرة." : "The Designer/Presenter who makes the slides, visuals, and pitch shine.", w: { design: 3, meda: 3 } },
+          { text: isAr ? "الباحث المدقق الذي يتأكد من صحة جميع المعلومات والقوانين." : "The Researcher who verifies all facts, rules, and details.", w: { law: 2, sci: 2, fin: 2, hum: 2 } }
         ]
       },
       {
-        cat: "13. Bahrain Job Market",
-        q: "Which sector in Bahrain's Vision 2030 excites you the most?",
+        cat: isAr ? "13. سوق العمل البحريني" : "13. Bahrain Job Market",
+        q: isAr ? "أي قطاع ضمن رؤية البحرين الاقتصادية 2030 يثير اهتمامك أكثر؟" : "Which sector in Bahrain's Vision 2030 excites you the most?",
         opts: [
-          { text: "FinTech, Digital Banking, and Financial Services (Bahrain Bay).", w: { fin: 4, binf: 3, data: 2 } },
-          { text: "Cloud Computing, AI, and Digital Transformation.", w: { tech: 4, data: 3, binf: 2 } },
-          { text: "Healthcare, Hospitals, and Medical Tourism.", w: { med: 4 } },
-          { text: "Tourism, Hospitality, Creative Media, and Urban Development.", w: { arch: 2, meda: 3, biz: 2, hum: 2 } }
+          { text: isAr ? "التقنية المالية (FinTech)، البنوك الرقمية، والخدمات المالية." : "FinTech, Digital Banking, and Financial Services (Bahrain Bay).", w: { fin: 4, binf: 3, data: 2 } },
+          { text: isAr ? "الحوسبة السحابية، الذكاء الاصطناعي، والتحول الرقمي." : "Cloud Computing, AI, and Digital Transformation.", w: { tech: 4, data: 3, binf: 2 } },
+          { text: isAr ? "الرعاية الصحية، المستشفيات، والسياحة العلاجية." : "Healthcare, Hospitals, and Medical Tourism.", w: { med: 4 } },
+          { text: isAr ? "السياحة، الضيافة، الإعلام الإبداعي، والتطوير العمراني." : "Tourism, Hospitality, Creative Media, and Urban Development.", w: { arch: 2, meda: 3, biz: 2, hum: 2 } }
         ]
       },
       {
-        cat: "14. Study Style",
-        q: "What type of university exams and coursework suit you best?",
+        cat: isAr ? "14. أسلوب الدراسة" : "14. Study Style",
+        q: isAr ? "أي نوع من الامتحانات والمقررات الجامعية يناسبك أكثر؟" : "What type of university exams and coursework suit you best?",
         opts: [
-          { text: "Coding assignments, hackathons, and building software prototypes.", w: { tech: 4, binf: 2, data: 2 } },
-          { text: "Portfolio reviews, studio critiques, and creative design projects.", w: { design: 4, arch: 4, meda: 2 } },
-          { text: "Case studies, presentations, teamwork, and market simulations.", w: { biz: 4, binf: 3, fin: 2 } },
-          { text: "Deep reading, memorization, clinical practice, or legal analysis.", w: { med: 3, law: 4, hum: 2 } }
+          { text: isAr ? "مشاريع برمجية، هاكاثون، وبناء تطبيقات عملية." : "Coding assignments, hackathons, and building software prototypes.", w: { tech: 4, binf: 2, data: 2 } },
+          { text: isAr ? "مشاريع تصميم، استوديوهات، وتقييم الأعمال الفنية." : "Portfolio reviews, studio critiques, and creative design projects.", w: { design: 4, arch: 4, meda: 2 } },
+          { text: isAr ? "دراسات حالة، عروض تقديمية، عمل جماعي، ومحاكاة السوق." : "Case studies, presentations, teamwork, and market simulations.", w: { biz: 4, binf: 3, fin: 2 } },
+          { text: isAr ? "القراءة العميقة، الحفظ، التدريب السريري، أو التحليل القانوني." : "Deep reading, memorization, clinical practice, or legal analysis.", w: { med: 3, law: 4, hum: 2 } }
         ]
       },
       {
-        cat: "15. Psychology & Society",
-        q: "Are you fascinated by why people think, behave, and interact the way they do?",
+        cat: isAr ? "15. علم النفس والمجتمع" : "15. Psychology & Society",
+        q: isAr ? "هل يثير فضولك فهم طريقة تفكير الناس وسلوكهم وتفاعلهم؟" : "Are you fascinated by why people think, behave, and interact the way they do?",
         opts: [
-          { text: "Yes! I love psychology, sociology, counseling, and human behavior.", w: { hum: 4, med: 1 } },
-          { text: "Yes, especially in understanding consumer behavior and marketing.", w: { biz: 3, meda: 2 } },
-          { text: "Yes, especially in human resource management and workplace culture.", w: { biz: 4, hum: 2 } },
-          { text: "I am more interested in machines, numbers, buildings, or biology.", w: { eng: 2, tech: 2, arch: 1, sci: 2 } }
+          { text: isAr ? "نعم! أحب علم النفس، علم الاجتماع، الإرشاد، والسلوك الإنساني." : "Yes! I love psychology, sociology, counseling, and human behavior.", w: { hum: 4, med: 1 } },
+          { text: isAr ? "نعم، خاصة في فهم سلوك المستهلك والتسويق." : "Yes, especially in understanding consumer behavior and marketing.", w: { biz: 3, meda: 2 } },
+          { text: isAr ? "نعم، خاصة في إدارة الموارد البشرية وبيئة العمل." : "Yes, especially in human resource management and workplace culture.", w: { biz: 4, hum: 2 } },
+          { text: isAr ? "أهتم أكثر بالآلات، الأرقام، المباني، أو العلوم." : "I am more interested in machines, numbers, buildings, or biology.", w: { eng: 2, tech: 2, arch: 1, sci: 2 } }
         ]
       },
       {
-        cat: "16. Outdoors vs Indoors",
-        q: "How do you feel about field visits and site inspections?",
+        cat: isAr ? "16. العمل الميداني أم المكتبي" : "16. Outdoors vs Indoors",
+        q: isAr ? "ما رأيك في الزيارات الميدانية ومتابعة المشاريع على أرض الواقع؟" : "How do you feel about field visits and site inspections?",
         opts: [
-          { text: "I love it—inspecting construction sites, buildings, and landscapes.", w: { arch: 4, eng: 3 } },
-          { text: "I enjoy covering live events, filming on location, or tourism tours.", w: { meda: 3, hum: 2 } },
-          { text: "I enjoy sports, physical fitness, and athletic training environments.", w: { hum: 3, med: 2 } },
-          { text: "I prefer working indoors in an office, lab, clinic, or studio.", w: { tech: 2, fin: 2, med: 2, design: 2 } }
+          { text: isAr ? "أحب ذلك—متابعة مواقع البناء، العمارة، والمشاريع الهندسية." : "I love it—inspecting construction sites, buildings, and landscapes.", w: { arch: 4, eng: 3 } },
+          { text: isAr ? "أستمتع بتغطية الفعاليات، التصوير الخارجي، أو الإرشاد السياحي." : "I enjoy covering live events, filming on location, or tourism tours.", w: { meda: 3, hum: 2 } },
+          { text: isAr ? "أستمتع بالرياضة، اللياقة البدنية، والتدريب الرياضي." : "I enjoy sports, physical fitness, and athletic training environments.", w: { hum: 3, med: 2 } },
+          { text: isAr ? "أفضل العمل داخل مكتب، مختبر، عيادة، أو استوديو." : "I prefer working indoors in an office, lab, clinic, or studio.", w: { tech: 2, fin: 2, med: 2, design: 2 } }
         ]
       },
       {
-        cat: "17. Detail Orientation",
-        q: "Which kind of precision matters most to you?",
+        cat: isAr ? "17. الدقة والتفاصيل" : "17. Detail Orientation",
+        q: isAr ? "أي نوع من الدقة يهمك أكثر في عملك؟" : "Which kind of precision matters most to you?",
         opts: [
-          { text: "Auditing every single fil and dinar so financial accounts balance 100%.", w: { fin: 4 } },
-          { text: "Writing bug-free code where every semicolon and logic gate works.", w: { tech: 4, data: 2 } },
-          { text: "Measuring exact millimeter tolerances in structures, machines, or blueprints.", w: { eng: 3, arch: 4 } },
-          { text: "Ensuring accurate medical dosages, lab tests, or patient diagnostics.", w: { med: 4, sci: 2 } }
+          { text: isAr ? "تدقيق كل فلس ودينار بحيث تتطابق الحسابات المالية 100%." : "Auditing every single fil and dinar so financial accounts balance 100%.", w: { fin: 4 } },
+          { text: isAr ? "كتابة كود برمجي خالٍ من الأخطاء يعمل بمنطق سليم." : "Writing bug-free code where every semicolon and logic gate works.", w: { tech: 4, data: 2 } },
+          { text: isAr ? "حساب القياسات الهندسية والمعمارية بالمليمتر الدقيق." : "Measuring exact millimeter tolerances in structures, machines, or blueprints.", w: { eng: 3, arch: 4 } },
+          { text: isAr ? "التأكد من دقة الجرعات الطبية، الفحوصات، وتشخيص المرضى." : "Ensuring accurate medical dosages, lab tests, or patient diagnostics.", w: { med: 4, sci: 2 } }
         ]
       },
       {
-        cat: "18. Entrepreneurship",
-        q: "If you launched your own startup in Bahrain, what would it be?",
+        cat: isAr ? "18. ريادة الأعمال" : "18. Entrepreneurship",
+        q: isAr ? "لو أطلقت مشروعك الخاص في البحرين، ماذا سيكون؟" : "If you launched your own startup in Bahrain, what would it be?",
         opts: [
-          { text: "A SaaS platform, e-commerce app, or IT consulting agency.", w: { binf: 4, tech: 3, biz: 2 } },
-          { text: "An interior design, architecture, or branding & marketing studio.", w: { design: 3, arch: 3, meda: 2 } },
-          { text: "A specialized clinic, physiotherapy center, or wellness brand.", w: { med: 4, biz: 1 } },
-          { text: "An investment firm, logistics company, or legal consultancy.", w: { fin: 3, biz: 3, law: 3 } }
+          { text: isAr ? "منصة تقنية، تطبيق تجارة إلكترونية، أو شركة استشارات IT." : "A SaaS platform, e-commerce app, or IT consulting agency.", w: { binf: 4, tech: 3, biz: 2 } },
+          { text: isAr ? "مكتب تصميم داخلي، هندسة معمارية، أو وكالة تسويق وهوية بصرية." : "An interior design, architecture, or branding & marketing studio.", w: { design: 3, arch: 3, meda: 2 } },
+          { text: isAr ? "عيادة متخصصة، مركز علاج طبيعي، أو مشروع صحي." : "A specialized clinic, physiotherapy center, or wellness brand.", w: { med: 4, biz: 1 } },
+          { text: isAr ? "شركة استثمار، خدمات لوجستية، أو مكتب استشارات قانونية." : "An investment firm, logistics company, or legal consultancy.", w: { fin: 3, biz: 3, law: 3 } }
         ]
       },
       {
-        cat: "19. Languages & Culture",
-        q: "How strong is your interest in languages, literature, and global cultures?",
+        cat: isAr ? "19. اللغات والثقافات" : "19. Languages & Culture",
+        q: isAr ? "ما مدى اهتمامك باللغات، الأدب، والثقافات العالمية؟" : "How strong is your interest in languages, literature, and global cultures?",
         opts: [
-          { text: "Very strong—I love English/Arabic literature, translation, or international studies.", w: { hum: 4, meda: 2 } },
-          { text: "Strong—especially for international business, diplomacy, or tourism.", w: { biz: 3, law: 2, hum: 2 } },
-          { text: "Moderate—I use English mainly as a tool for tech, science, or medicine.", w: { tech: 2, med: 2, eng: 2, sci: 2 } },
-          { text: "Low—I prefer visual, mathematical, or hands-on technical work.", w: { design: 2, fin: 2, eng: 2 } }
+          { text: isAr ? "قوي جداً—أحب الأدب الإنجليزي/العربي، الترجمة، والدراسات الدولية." : "Very strong—I love English/Arabic literature, translation, or international studies.", w: { hum: 4, meda: 2 } },
+          { text: isAr ? "قوي—خاصة في مجال الأعمال الدولية، الدبلوماسية، أو السياحة." : "Strong—especially for international business, diplomacy, or tourism.", w: { biz: 3, law: 2, hum: 2 } },
+          { text: isAr ? "متوسط—أستخدم اللغة كأداة لدراسة التقنية، العلوم، أو الطب." : "Moderate—I use English mainly as a tool for tech, science, or medicine.", w: { tech: 2, med: 2, eng: 2, sci: 2 } },
+          { text: isAr ? "بسيط—أفضل العمل البصري، الرياضي، أو الهندسي التطبيقي." : "Low—I prefer visual, mathematical, or hands-on technical work.", w: { design: 2, fin: 2, eng: 2 } }
         ]
       },
       {
-        cat: "20. Environment & Sustainability",
-        q: "How much do environmental issues, climate, and green energy interest you?",
+        cat: isAr ? "20. البيئة والاستدامة" : "20. Environment & Sustainability",
+        q: isAr ? "ما مدى اهتمامك بقضايا البيئة، المناخ، والطاقة النظيفة؟" : "How much do environmental issues, climate, and green energy interest you?",
         opts: [
-          { text: "A lot! I want to engineer clean water, renewable energy, or eco-solutions.", w: { eng: 3, sci: 4 } },
-          { text: "I want to design sustainable green buildings and urban landscapes.", w: { arch: 4, eng: 1 } },
-          { text: "I care about environmental laws, policies, and corporate sustainability.", w: { law: 2, biz: 2, sci: 1 } },
-          { text: "It's important, though my main career passion lies elsewhere.", w: { tech: 1, med: 1, fin: 1, meda: 1 } }
+          { text: isAr ? "كبير جداً! أريد هندسة حلول المياه، الطاقة المتجددة، وحماية البيئة." : "A lot! I want to engineer clean water, renewable energy, or eco-solutions.", w: { eng: 3, sci: 4 } },
+          { text: isAr ? "أريد تصميم مبانٍ خضراء مستدامة وتنسيق حدائق وبيئة." : "I want to design sustainable green buildings and urban landscapes.", w: { arch: 4, eng: 1 } },
+          { text: isAr ? "أهتم بالقوانين البيئية والسياسات والاستدامة المؤسسية." : "I care about environmental laws, policies, and corporate sustainability.", w: { law: 2, biz: 2, sci: 1 } },
+          { text: isAr ? "مهمة، لكن شغفي المهني الأساسي في مجال آخر." : "It's important, though my main career passion lies elsewhere.", w: { tech: 1, med: 1, fin: 1, meda: 1 } }
         ]
       },
       {
-        cat: "21. Patience & Long Study",
-        q: "How do you feel about long, intensive academic training (e.g., 5–7 years)?",
+        cat: isAr ? "21. مدة الدراسة الجامعية" : "21. Patience & Long Study",
+        q: isAr ? "ما رأيك في التخصصات ذات الدراسة الطويلة والمكثفة (5–7 سنوات)؟" : "How do you feel about long, intensive academic training (e.g., 5–7 years)?",
         opts: [
-          { text: "I am ready for 6–7 years of medical school and clinical residency.", w: { med: 4 } },
-          { text: "I am ready for 5 years of Architecture or Engineering studio rigor.", w: { arch: 3, eng: 3 } },
-          { text: "I prefer a 3–4 year bachelor's degree to enter the market fast and grow.", w: { biz: 2, binf: 2, tech: 2, fin: 2, meda: 2 } },
-          { text: "I enjoy continuous self-learning (certifications, coding bootcamps, portfolios).", w: { tech: 3, design: 2, data: 2, fin: 2 } }
+          { text: isAr ? "مستعد تماماً لـ 6–7 سنوات من دراسة الطب والتدريب السريري." : "I am ready for 6–7 years of medical school and clinical residency.", w: { med: 4 } },
+          { text: isAr ? "مستعد لـ 5 سنوات من مشاريع الهندسة أو العمارة المكثفة." : "I am ready for 5 years of Architecture or Engineering studio rigor.", w: { arch: 3, eng: 3 } },
+          { text: isAr ? "أفضل بكالوريوس لمدة 3–4 سنوات لدخول سوق العمل بسرعة." : "I prefer a 3–4 year bachelor's degree to enter the market fast and grow.", w: { biz: 2, binf: 2, tech: 2, fin: 2, meda: 2 } },
+          { text: isAr ? "أحب التعلم الذاتي المستمر والشهادات الاحترافية والدورات." : "I enjoy continuous self-learning (certifications, coding bootcamps, portfolios).", w: { tech: 3, design: 2, data: 2, fin: 2 } }
         ]
       },
       {
-        cat: "22. Global Supply & Logistics",
-        q: "When you order something online and it arrives in 24 hours, what fascinates you?",
+        cat: isAr ? "22. التجارة وسلاسل الإمداد" : "22. Global Supply & Logistics",
+        q: isAr ? "عندما تطلب منتجاً أونلاين ويصلك خلال 24 ساعة، ما الذي يلفت انتباهك؟" : "When you order something online and it arrives in 24 hours, what fascinates you?",
         opts: [
-          { text: "The global supply chain, shipping routes, ports, and warehouse logistics.", w: { biz: 4, eng: 1 } },
-          { text: "The e-commerce platform, database, and payment gateway behind the click.", w: { binf: 4, tech: 3 } },
-          { text: "The digital marketing ads that convinced me to buy it.", w: { meda: 3, biz: 3 } },
-          { text: "The product packaging design and industrial manufacturing.", w: { design: 3, eng: 2 } }
+          { text: isAr ? "سلاسل الإمداد العالمية، الشحن البحري والجوي، وإدارة المستودعات." : "The global supply chain, shipping routes, ports, and warehouse logistics.", w: { biz: 4, eng: 1 } },
+          { text: isAr ? "منصة التجارة الإلكترونية، قواعد البيانات، وبوابة الدفع." : "The e-commerce platform, database, and payment gateway behind the click.", w: { binf: 4, tech: 3 } },
+          { text: isAr ? "الحملات التسويقية الرقمية التي أقنعتني بالشراء." : "The digital marketing ads that convinced me to buy it.", w: { meda: 3, biz: 3 } },
+          { text: isAr ? "تصميم تغليف المنتج وخطوط الإنتاج الصناعي." : "The product packaging design and industrial manufacturing.", w: { design: 3, eng: 2 } }
         ]
       },
       {
-        cat: "23. Rules & Ethics",
-        q: "How do you react when you see unfairness or a loophole in a system?",
+        cat: isAr ? "23. القوانين والأنظمة" : "23. Rules & Ethics",
+        q: isAr ? "كيف تتصرف عندما تلاحظ ثغرة أو ظلماً في نظام معين؟" : "How do you react when you see unfairness or a loophole in a system?",
         opts: [
-          { text: "I analyze the rules/laws to argue and fix the injustice properly.", w: { law: 4, hum: 1 } },
-          { text: "I patch the technical vulnerability so no one can exploit the system.", w: { tech: 4 } },
-          { text: "I audit the financial controls and compliance standards.", w: { fin: 4, biz: 1 } },
-          { text: "I raise public awareness through journalism or social media storytelling.", w: { meda: 4 } }
+          { text: isAr ? "أراجع القوانين واللوائح للدفاع عن الحق وتصحيح الوضع قانونياً." : "I analyze the rules/laws to argue and fix the injustice properly.", w: { law: 4, hum: 1 } },
+          { text: isAr ? "أسد الثغرة التقنية حتى لا يتمكن أحد من اختراق النظام." : "I patch the technical vulnerability so no one can exploit the system.", w: { tech: 4 } },
+          { text: isAr ? "أدقق الضوابط المالية ومعايير الرقابة والامتثال." : "I audit the financial controls and compliance standards.", w: { fin: 4, biz: 1 } },
+          { text: isAr ? "أسلط الضوء على القضية إعلامياً لتوعية المجتمع." : "I raise public awareness through journalism or social media storytelling.", w: { meda: 4 } }
         ]
       },
       {
-        cat: "24. Physical & Rehabilitation",
-        q: "Which area of human health and wellness appeals to you most?",
+        cat: isAr ? "24. الصحة والتأهيل" : "24. Physical & Rehabilitation",
+        q: isAr ? "أي مجال من مجالات الصحة والرعاية الطبية يجذبك أكثر؟" : "Which area of human health and wellness appeals to you most?",
         opts: [
-          { text: "Diagnosing diseases, surgery, and internal medicine.", w: { med: 4 } },
-          { text: "Helping patients recover mobility through physiotherapy and sports science.", w: { med: 3, hum: 2 } },
-          { text: "Medicines, pharmacology, and chemical drug development.", w: { med: 3, sci: 3 } },
-          { text: "Nursing, patient care, and supporting mothers/families.", w: { med: 4 } }
+          { text: isAr ? "تشخيص الأمراض، الجراحة، والطب الباطني." : "Diagnosing diseases, surgery, and internal medicine.", w: { med: 4 } },
+          { text: isAr ? "مساعدة المرضى على استعادة الحركة عبر العلاج الطبيعي والتأهيل." : "Helping patients recover mobility through physiotherapy and sports science.", w: { med: 3, hum: 2 } },
+          { text: isAr ? "الأدوية، الصيدلة، والتحاليل المخبرية." : "Medicines, pharmacology, and chemical drug development.", w: { med: 3, sci: 3 } },
+          { text: isAr ? "التمريض، رعاية المرضى، وصحة الأم والطفل." : "Nursing, patient care, and supporting mothers/families.", w: { med: 4 } }
         ]
       },
       {
-        cat: "25. AI & Future Tech",
-        q: "How do you want to interact with Artificial Intelligence in your career?",
+        cat: isAr ? "25. الذكاء الاصطناعي والمستقبل" : "25. AI & Future Tech",
+        q: isAr ? "كيف تحب أن تتعامل مع الذكاء الاصطناعي في مسارك المهني؟" : "How do you want to interact with Artificial Intelligence in your career?",
         opts: [
-          { text: "Build, train, and program AI models and machine learning algorithms.", w: { data: 4, tech: 4 } },
-          { text: "Use AI analytics to make smarter business, marketing, and IT decisions.", w: { binf: 4, biz: 2, data: 2 } },
-          { text: "Integrate AI into smart machines, robotics, and automated factories.", w: { eng: 4, tech: 2 } },
-          { text: "Use AI as a creative assistant for design, media, writing, or research.", w: { design: 2, meda: 2, hum: 1 } }
+          { text: isAr ? "بناء وبرمجة نماذج الذكاء الاصطناعي وتعلم الآلة." : "Build, train, and program AI models and machine learning algorithms.", w: { data: 4, tech: 4 } },
+          { text: isAr ? "استخدام تحليلات الذكاء الاصطناعي لاتخاذ قرارات إدارية وتسويقية أذكى." : "Use AI analytics to make smarter business, marketing, and IT decisions.", w: { binf: 4, biz: 2, data: 2 } },
+          { text: isAr ? "دمج الذكاء الاصطناعي في الروبوتات والآلات والمصانع الذكية." : "Integrate AI into smart machines, robotics, and automated factories.", w: { eng: 4, tech: 2 } },
+          { text: isAr ? "استخدامه كأداة مساعدة في التصميم، الإعلام، الكتابة، أو البحث." : "Use AI as a creative assistant for design, media, writing, or research.", w: { design: 2, meda: 2, hum: 1 } }
         ]
       },
       {
-        cat: "26. Working with Kids & Youth",
-        q: "How rewarding do you find teaching, mentoring, or coaching younger students?",
+        cat: isAr ? "26. التعليم والتوجيه" : "26. Working with Kids & Youth",
+        q: isAr ? "ما مدى استمتاعك بتعليم أو تدريب أو توجيه الطلبة الأصغر سناً؟" : "How rewarding do you find teaching, mentoring, or coaching younger students?",
         opts: [
-          { text: "Extremely rewarding—I'd love to be a teacher or education specialist.", w: { hum: 4 } },
-          { text: "Rewarding—especially coaching sports, fitness, or youth activities.", w: { hum: 3, med: 1 } },
-          { text: "I prefer working with adult clients, patients, or corporate teams.", w: { biz: 2, med: 2, law: 2, fin: 2 } },
-          { text: "I prefer focusing on systems, designs, code, or lab research.", w: { tech: 2, eng: 2, sci: 2, design: 2 } }
+          { text: isAr ? "ممتع جداً—أحب أن أكون معلماً أو أخصائياً تربوياً." : "Extremely rewarding—I'd love to be a teacher or education specialist.", w: { hum: 4 } },
+          { text: isAr ? "ممتع—خاصة في تدريب الرياضة واللياقة البدنية." : "Rewarding—especially coaching sports, fitness, or youth activities.", w: { hum: 3, med: 1 } },
+          { text: isAr ? "أفضل العمل مع العملاء البالغين، المرضى، أو فرق الشركات." : "I prefer working with adult clients, patients, or corporate teams.", w: { biz: 2, med: 2, law: 2, fin: 2 } },
+          { text: isAr ? "أفضل التركيز على الأنظمة، التصاميم، البرمجة، أو المختبرات." : "I prefer focusing on systems, designs, code, or lab research.", w: { tech: 2, eng: 2, sci: 2, design: 2 } }
         ]
       },
       {
-        cat: "27. Media & Entertainment",
-        q: "When watching a movie, ad, or YouTube video, what do you notice first?",
+        cat: isAr ? "27. الإعلام والإنتاج" : "27. Media & Entertainment",
+        q: isAr ? "عند مشاهدة فيلم، إعلان، أو فيديو على يوتيوب، ما أول ما يلفت انتباهك؟" : "When watching a movie, ad, or YouTube video, what do you notice first?",
         opts: [
-          { text: "The camera angles, editing, sound design, script, and storytelling.", w: { meda: 4 } },
-          { text: "The visual effects, 3D animation, color grading, and graphic titles.", w: { design: 4, meda: 2 } },
-          { text: "The business sponsorship, target audience, and brand strategy.", w: { biz: 3, meda: 2 } },
-          { text: "The streaming technology and recommendation algorithm behind it.", w: { tech: 3, data: 2 } }
+          { text: isAr ? "زوايا التصوير، المونتاج، الصوت، السيناريو، وطريقة السرد." : "The camera angles, editing, sound design, script, and storytelling.", w: { meda: 4 } },
+          { text: isAr ? "المؤثرات البصرية، الرسوم ثلاثية الأبعاد، والألوان والجرافيك." : "The visual effects, 3D animation, color grading, and graphic titles.", w: { design: 4, meda: 2 } },
+          { text: isAr ? "الفكرة التسويقية، الجمهور المستهدف، واستراتيجية العلامة التجارية." : "The business sponsorship, target audience, and brand strategy.", w: { biz: 3, meda: 2 } },
+          { text: isAr ? "تقنية البث وخوارزميات الاقتراح خلف المنصة." : "The streaming technology and recommendation algorithm behind it.", w: { tech: 3, data: 2 } }
         ]
       },
       {
-        cat: "28. Public vs Private Sector",
-        q: "What kind of career progression appeals to you most?",
+        cat: isAr ? "28. المسار الوظيفي" : "28. Public vs Private Sector",
+        q: isAr ? "أي مسار وظيفي يبدو أقرب لطموحك؟" : "What kind of career progression appeals to you most?",
         opts: [
-          { text: "Climbing the corporate ladder in banking, consulting, or management.", w: { biz: 3, fin: 3, binf: 2 } },
-          { text: "Becoming a licensed specialist (Doctor, Engineer, Architect, Lawyer).", w: { med: 2, eng: 2, arch: 2, law: 2 } },
-          { text: "Working in high-demand global tech roles with flexible remote options.", w: { tech: 4, data: 3, binf: 2 } },
-          { text: "Serving in public institutions, ministries, schools, or community programs.", w: { hum: 3, law: 2, sci: 1 } }
+          { text: isAr ? "التدرج الإداري في البنوك، الشركات الكبرى، أو الاستشارات." : "Climbing the corporate ladder in banking, consulting, or management.", w: { biz: 3, fin: 3, binf: 2 } },
+          { text: isAr ? "أن أصبح أخصائياً مرخصاً (طبيب، مهندس، معماري، أو محامي)." : "Becoming a licensed specialist (Doctor, Engineer, Architect, Lawyer).", w: { med: 2, eng: 2, arch: 2, law: 2 } },
+          { text: isAr ? "العمل في وظائف تقنية مطلوبة عالمياً مع مرونة العمل عن بُعد." : "Working in high-demand global tech roles with flexible remote options.", w: { tech: 4, data: 3, binf: 2 } },
+          { text: isAr ? "العمل في الوزارات، المدارس، والمؤسسات الحكومية والمجتمعية." : "Serving in public institutions, ministries, schools, or community programs.", w: { hum: 3, law: 2, sci: 1 } }
         ]
       },
       {
-        cat: "29. Daily Variety",
-        q: "How much routine vs variety do you want in your day-to-day tasks?",
+        cat: isAr ? "29. طبيعة المهام اليومية" : "29. Daily Variety",
+        q: isAr ? "ما مقدار التنوع مقابل الروتين الذي تفضله في مهامك اليومية؟" : "How much routine vs variety do you want in your day-to-day tasks?",
         opts: [
-          { text: "Every day different: new clients, campaigns, news stories, or events.", w: { meda: 3, biz: 3, hum: 2 } },
-          { text: "Project-based: intense focus on a building, app, or design until launch.", w: { arch: 3, tech: 3, eng: 2, design: 2 } },
-          { text: "Structured & analytical: clear financial cycles, audits, or data pipelines.", w: { fin: 4, data: 3, binf: 2 } },
-          { text: "Clinical/Procedural: following proven medical or scientific protocols.", w: { med: 3, sci: 3, law: 2 } }
+          { text: isAr ? "كل يوم مختلف: عملاء جدد، حملات، أخبار، أو فعاليات." : "Every day different: new clients, campaigns, news stories, or events.", w: { meda: 3, biz: 3, hum: 2 } },
+          { text: isAr ? "نظام المشاريع: تركيز مكثف على مبنى، تطبيق، أو تصميم حتى الإطلاق." : "Project-based: intense focus on a building, app, or design until launch.", w: { arch: 3, tech: 3, eng: 2, design: 2 } },
+          { text: isAr ? "منظم وتحليلي: دورات مالية واضحة، تدقيق، أو تحليل بيانات." : "Structured & analytical: clear financial cycles, audits, or data pipelines.", w: { fin: 4, data: 3, binf: 2 } },
+          { text: isAr ? "سريري وإجرائي: اتباع بروتوكولات طبية أو علمية دقيقة." : "Clinical/Procedural: following proven medical or scientific protocols.", w: { med: 3, sci: 3, law: 2 } }
         ]
       },
       {
-        cat: "30. Final Gut Check",
-        q: "If you had to pick one bookstore section to spend 2 hours in, which one?",
+        cat: isAr ? "30. الاختيار الأخير" : "30. Final Gut Check",
+        q: isAr ? "لو دخلت مكتبة كبيرة، أي قسم ستقضي فيه ساعتين دون ملل؟" : "If you had to pick one bookstore section to spend 2 hours in, which one?",
         opts: [
-          { text: "Technology, Coding, Artificial Intelligence & Cybersecurity.", w: { tech: 4, data: 2, binf: 2 } },
-          { text: "Business, Startups, Finance, Investing & Psychology.", w: { biz: 3, fin: 3, binf: 2, hum: 1 } },
-          { text: "Architecture, Graphic Design, Photography & Cinema.", w: { arch: 3, design: 3, meda: 3 } },
-          { text: "Medicine, Science, Engineering, Law & World History.", w: { med: 2, sci: 2, eng: 2, law: 2, hum: 2 } }
+          { text: isAr ? "التقنية، البرمجة، الذكاء الاصطناعي، والأمن السيبراني." : "Technology, Coding, Artificial Intelligence & Cybersecurity.", w: { tech: 4, data: 2, binf: 2 } },
+          { text: isAr ? "إدارة الأعمال، ريادة الأعمال، المالية، الاستثمار، وعلم النفس." : "Business, Startups, Finance, Investing & Psychology.", w: { biz: 3, fin: 3, binf: 2, hum: 1 } },
+          { text: isAr ? "العمارة، التصميم الجرافيكي، التصوير، والسينما." : "Architecture, Graphic Design, Photography & Cinema.", w: { arch: 3, design: 3, meda: 3 } },
+          { text: isAr ? "الطب، العلوم، الهندسة، القانون، وتاريخ العالم." : "Medicine, Science, Engineering, Law & World History.", w: { med: 2, sci: 2, eng: 2, law: 2, hum: 2 } }
         ]
       }
     ];
 
-    // Comprehensive database of major clusters mapped to Bahrain's 170+ programs
+    // Comprehensive Bilingual Major Catalog
     const majorCatalog = [
       {
-        title: "B.Sc. in Business Informatics (معلوماتية الأعمال)",
+        title: isAr ? "بكالوريوس معلوماتية الأعمال (Business Informatics)" : "B.Sc. in Business Informatics (معلوماتية الأعمال)",
         weights: { binf: 5, tech: 3, biz: 3, data: 2 },
-        desc: "Combines software development, databases, and IT systems with business management and digital strategy.",
-        unis: "UTB (Salmabad) • AOU (Computing with Business)"
+        desc: isAr ? "يجمع بين تطوير البرمجيات وقواعد البيانات ونظم المعلومات مع إدارة الأعمال والاستراتيجية الرقمية." : "Combines software development, databases, and IT systems with business management and digital strategy.",
+        unis: isAr ? "جامعة التكنولوجيا البحرين (UTB) • الجامعة العربية المفتوحة (AOU)" : "UTB (Salmabad) • AOU (Computing with Business)"
       },
       {
-        title: "B.Sc. in Computer Science (علوم الحاسوب)",
+        title: isAr ? "بكالوريوس علوم الحاسوب (Computer Science)" : "B.Sc. in Computer Science (علوم الحاسوب)",
         weights: { tech: 5, data: 3, binf: 2, sci: 1 },
-        desc: "Core programming, algorithms, software architecture, artificial intelligence, and system engineering.",
-        unis: "UOB • UTB • AUBH • ASU • KU • BUB • RUW"
+        desc: isAr ? "يركز على البرمجة الأساسية، الخوارزميات، هندسة البرمجيات، الذكاء الاصطناعي، وبناء الأنظمة." : "Core programming, algorithms, software architecture, artificial intelligence, and system engineering.",
+        unis: isAr ? "جامعة البحرين • UTB • AUBH • ASU • المملكة • البريطانية • الملكية" : "UOB • UTB • AUBH • ASU • KU • BUB • RUW"
       },
       {
-        title: "B.Sc. in Cyber Security (الأمن السيبراني)",
+        title: isAr ? "بكالوريوس الأمن السيبراني (Cyber Security)" : "B.Sc. in Cyber Security (الأمن السيبراني)",
         weights: { tech: 5, binf: 2, eng: 1 },
-        desc: "Network defense, ethical hacking, cryptography, digital forensics, and enterprise information security.",
-        unis: "UOB • Bahrain Polytechnic • BUB • AOU"
+        desc: isAr ? "حماية الشبكات، الاختراق الأخلاقي، التشفير، التحقيق الجنائي الرقمي، وأمن معلومات المؤسسات." : "Network defense, ethical hacking, cryptography, digital forensics, and enterprise information security.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك البحرين • البريطانية • العربية المفتوحة" : "UOB • Bahrain Polytechnic • BUB • AOU"
       },
       {
-        title: "B.Sc. in Data Analytics & Artificial Intelligence (تحليل البيانات والذكاء الاصطناعي)",
+        title: isAr ? "بكالوريوس تحليل البيانات والذكاء الاصطناعي (Data Analytics & AI)" : "B.Sc. in Data Analytics & Artificial Intelligence (تحليل البيانات والذكاء الاصطناعي)",
         weights: { data: 5, tech: 4, binf: 3, fin: 2 },
-        desc: "Machine learning, big data mining, predictive modeling, and business intelligence.",
-        unis: "UTB • BIBF (Data Science & Business Analytics) • UOB (Business Analytics)"
+        desc: isAr ? "تعلم الآلة، تحليل البيانات الضخمة، النمذجة التنبؤية، وذكاء الأعمال." : "Machine learning, big data mining, predictive modeling, and business intelligence.",
+        unis: isAr ? "جامعة التكنولوجيا البحرين (UTB) • معهد BIBF • جامعة البحرين" : "UTB • BIBF (Data Science & Business Analytics) • UOB (Business Analytics)"
       },
       {
-        title: "B.Sc. in Software Engineering / ICT Programming (هندسة البرمجيات)",
+        title: isAr ? "بكالوريوس هندسة البرمجيات (Software Engineering)" : "B.Sc. in Software Engineering / ICT Programming (هندسة البرمجيات)",
         weights: { tech: 5, binf: 2, eng: 2 },
-        desc: "Full-stack application engineering, software testing, SDLC, and scalable cloud systems.",
-        unis: "UOB • Bahrain Polytechnic • BUB"
+        desc: isAr ? "تطوير التطبيقات المتكاملة، اختبار البرمجيات، دورة حياة الأنظمة، والحوسبة السحابية." : "Full-stack application engineering, software testing, SDLC, and scalable cloud systems.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك البحرين • الجامعة البريطانية" : "UOB • Bahrain Polytechnic • BUB"
       },
       {
-        title: "B.Sc. in Information Systems / IT (نظم وتقنية المعلومات)",
+        title: isAr ? "بكالوريوس نظم وتقنية المعلومات (Information Systems / IT)" : "B.Sc. in Information Systems / IT (نظم وتقنية المعلومات)",
         weights: { binf: 4, tech: 4, biz: 2 },
-        desc: "Enterprise databases, IT infrastructure, web technologies, and organizational digital systems.",
-        unis: "UOB • Bahrain Polytechnic • UTB • Ahlia • AOU • RUW • UCB"
+        desc: isAr ? "قواعد بيانات المؤسسات، البنية التحتية لتقنية المعلومات، تطوير الويب، والأنظمة الرقمية." : "Enterprise databases, IT infrastructure, web technologies, and organizational digital systems.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • UTB • الأهلية • العربية المفتوحة • الملكية • UCB" : "UOB • Bahrain Polytechnic • UTB • Ahlia • AOU • RUW • UCB"
       },
       {
-        title: "Doctor of Medicine - MD / MB BCh (الطب البشري)",
+        title: isAr ? "دكتور في الطب البشري (Medicine - MD / MB BCh)" : "Doctor of Medicine - MD / MB BCh (الطب البشري)",
         weights: { med: 5, sci: 3 },
-        desc: "Comprehensive clinical medicine, surgery, diagnostics, and hospital patient care.",
-        unis: "AGU (Manama) • RCSI Bahrain (Busaiteen)"
+        desc: isAr ? "دراسة الطب السريري الشامل، الجراحة، التشخيص الطبي، والرعاية الصحية في المستشفيات." : "Comprehensive clinical medicine, surgery, diagnostics, and hospital patient care.",
+        unis: isAr ? "جامعة الخليج العربي (AGU) • الكلية الملكية الإيرلندية (RCSI)" : "AGU (Manama) • RCSI Bahrain (Busaiteen)"
       },
       {
-        title: "B.Sc. in Nursing & Midwifery (التمريض والقبالة)",
+        title: isAr ? "بكالوريوس التمريض والقبالة (Nursing & Midwifery)" : "B.Sc. in Nursing & Midwifery (التمريض والقبالة)",
         weights: { med: 5, hum: 2 },
-        desc: "Clinical nursing care, emergency response, patient health management, and healthcare leadership.",
-        unis: "UOB • AGU • RCSI Bahrain"
+        desc: isAr ? "الرعاية التمريضية السريرية، الاستجابة للطوارئ، إدارة صحة المرضى، والرعاية الصحية." : "Clinical nursing care, emergency response, patient health management, and healthcare leadership.",
+        unis: isAr ? "جامعة البحرين • جامعة الخليج العربي • RCSI البحرين" : "UOB • AGU • RCSI Bahrain"
       },
       {
-        title: "B.Sc. in Pharmacy / Medical Lab Sciences (الصيدلة والمختبرات الطبية)",
+        title: isAr ? "بكالوريوس الصيدلة وعلوم المختبرات الطبية (Pharmacy & Lab Sciences)" : "B.Sc. in Pharmacy / Medical Lab Sciences (الصيدلة والمختبرات الطبية)",
         weights: { med: 4, sci: 5 },
-        desc: "Pharmacology, clinical diagnostics, pathology, and pharmaceutical sciences.",
-        unis: "UOB (College of Health & Sport Sciences)"
+        desc: isAr ? "علم الأدوية، التشخيص المخبري السريري، التحاليل الطبية، والعلوم الصيدلانية." : "Pharmacology, clinical diagnostics, pathology, and pharmaceutical sciences.",
+        unis: isAr ? "جامعة البحرين (كلية العلوم الصحية والرياضية)" : "UOB (College of Health & Sport Sciences)"
       },
       {
-        title: "B.Sc. in Physiotherapy (العلاج الطبيعي)",
+        title: isAr ? "بكالوريوس العلاج الطبيعي (Physiotherapy)" : "B.Sc. in Physiotherapy (العلاج الطبيعي)",
         weights: { med: 4, hum: 2, sci: 2 },
-        desc: "Physical rehabilitation, sports injury recovery, anatomy, and therapeutic movement.",
-        unis: "UOB • Ahlia University"
+        desc: isAr ? "التأهيل الحركي، علاج إصابات الملاعب، التشريح، والعلاج الفيزيائي للمرضى." : "Physical rehabilitation, sports injury recovery, anatomy, and therapeutic movement.",
+        unis: isAr ? "جامعة البحرين • الجامعة الأهلية" : "UOB • Ahlia University"
       },
       {
-        title: "B.Eng. in Mechanical / Mechatronics Engineering (الهندسة الميكانيكية والميكاترونكس)",
+        title: isAr ? "بكالوريوس الهندسة الميكانيكية والميكاترونكس (Mechanical & Mechatronics)" : "B.Eng. in Mechanical / Mechatronics Engineering (الهندسة الميكانيكية والميكاترونكس)",
         weights: { eng: 5, sci: 2, tech: 1 },
-        desc: "Robotics, automation, thermodynamics, industrial machinery, and automotive systems.",
-        unis: "UOB • Bahrain Polytechnic • UTB • AUBH • ASU • Gulf University • BUB"
+        desc: isAr ? "الروبوتات، الأتمتة الصناعية، الديناميكا الحرارية، الآلات، وأنظمة السيارات." : "Robotics, automation, thermodynamics, industrial machinery, and automotive systems.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • UTB • AUBH • ASU • الخليج • البريطانية" : "UOB • Bahrain Polytechnic • UTB • AUBH • ASU • Gulf University • BUB"
       },
       {
-        title: "B.Eng. in Electrical & Electronic Engineering (الهندسة الكهربائية والإلكترونية)",
+        title: isAr ? "بكالوريوس الهندسة الكهربائية والإلكترونية (Electrical & Electronic)" : "B.Eng. in Electrical & Electronic Engineering (الهندسة الكهربائية والإلكترونية)",
         weights: { eng: 5, tech: 2, sci: 2 },
-        desc: "Power systems, microelectronics, control instrumentation, and telecommunications.",
-        unis: "UOB • Bahrain Polytechnic • ASU • Gulf University • BUB"
+        desc: isAr ? "أنظمة الطاقة، الإلكترونيات الدقيقة، التحكم الآلي، والاتصالات." : "Power systems, microelectronics, control instrumentation, and telecommunications.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • ASU • جامعة الخليج • البريطانية" : "UOB • Bahrain Polytechnic • ASU • Gulf University • BUB"
       },
       {
-        title: "B.Eng. in Civil & Architectural Engineering (الهندسة المدنية والمعمارية)",
+        title: isAr ? "بكالوريوس الهندسة المدنية والمعمارية (Civil & Architectural Eng)" : "B.Eng. in Civil & Architectural Engineering (الهندسة المدنية والمعمارية)",
         weights: { eng: 5, arch: 4, sci: 2 },
-        desc: "Structural design, infrastructure, construction management, and sustainable urban engineering.",
-        unis: "UOB • AUBH • ASU • BUB"
+        desc: isAr ? "التصميم الإنشائي، البنية التحتية، إدارة مشاريع البناء، والهندسة العمرانية المستدامة." : "Structural design, infrastructure, construction management, and sustainable urban engineering.",
+        unis: isAr ? "جامعة البحرين • AUBH • ASU • الجامعة البريطانية" : "UOB • AUBH • ASU • BUB"
       },
       {
-        title: "B.Eng. in Chemical & Environmental Engineering (الهندسة الكيميائية والبيئية)",
+        title: isAr ? "بكالوريوس الهندسة الكيميائية والبيئية (Chemical & Environmental)" : "B.Eng. in Chemical & Environmental Engineering (الهندسة الكيميائية والبيئية)",
         weights: { eng: 4, sci: 5 },
-        desc: "Industrial chemical processes, water desalination, renewable energy, and environmental protection.",
-        unis: "UOB • UTB • AGU (Postgrad)"
+        desc: isAr ? "العمليات الكيميائية الصناعية، تحلية المياه، الطاقة المتجددة، وحماية البيئة." : "Industrial chemical processes, water desalination, renewable energy, and environmental protection.",
+        unis: isAr ? "جامعة البحرين • جامعة التكنولوجيا البحرين (UTB)" : "UOB • UTB • AGU (Postgrad)"
       },
       {
-        title: "B.Sc. in Computer / Network Engineering (هندسة الحاسوب والشبكات)",
+        title: isAr ? "بكالوريوس هندسة الحاسوب والشبكات (Computer & Network Eng)" : "B.Sc. in Computer / Network Engineering (هندسة الحاسوب والشبكات)",
         weights: { eng: 4, tech: 4 },
-        desc: "Hardware architecture, embedded systems, cloud networking, and IoT infrastructure.",
-        unis: "UOB • AUBH • Ahlia University"
+        desc: isAr ? "معمارية الحاسوب، الأنظمة المدمجة، شبكات السحابة، وإنترنت الأشياء (IoT)." : "Hardware architecture, embedded systems, cloud networking, and IoT infrastructure.",
+        unis: isAr ? "جامعة البحرين • الجامعة الأمريكية (AUBH) • الجامعة الأهلية" : "UOB • AUBH • Ahlia University"
       },
       {
-        title: "Bachelor of Architecture (العمارة)",
+        title: isAr ? "بكالوريوس العمارة (Architecture)" : "Bachelor of Architecture (العمارة)",
         weights: { arch: 5, design: 4, eng: 2 },
-        desc: "Architectural design studios, urban planning, 3D modeling, and sustainable building aesthetics.",
-        unis: "UOB • Kingdom University • BUB • RUW"
+        desc: isAr ? "استوديوهات التصميم المعماري، التخطيط الحضري، النمذجة ثلاثية الأبعاد، وجماليات المباني." : "Architectural design studios, urban planning, 3D modeling, and sustainable building aesthetics.",
+        unis: isAr ? "جامعة البحرين • جامعة المملكة • البريطانية • الملكية للبنات" : "UOB • Kingdom University • BUB • RUW"
       },
       {
-        title: "B.A. / B.Sc. in Interior Design (التصميم الداخلي)",
+        title: isAr ? "بكالوريوس التصميم الداخلي (Interior Design)" : "B.A. / B.Sc. in Interior Design (التصميم الداخلي)",
         weights: { arch: 4, design: 5 },
-        desc: "Spatial planning, lighting, furniture design, materials, and commercial/residential interiors.",
-        unis: "UOB • ASU • Ahlia • Kingdom University • Gulf University • BUB • RUW"
+        desc: isAr ? "تخطيط المساحات، الإضاءة، تصميم الأثاث، الخامات، والديكور التجاري والسكني." : "Spatial planning, lighting, furniture design, materials, and commercial/residential interiors.",
+        unis: isAr ? "جامعة البحرين • ASU • الأهلية • المملكة • الخليج • البريطانية • الملكية" : "UOB • ASU • Ahlia • Kingdom University • Gulf University • BUB • RUW"
       },
       {
-        title: "B.A. in Graphic, Visual & Multimedia Design (التصميم الجرافيكي والوسائط)",
+        title: isAr ? "بكالوريوس التصميم الجرافيكي والوسائط (Graphic & Multimedia Design)" : "B.A. in Graphic, Visual & Multimedia Design (التصميم الجرافيكي والوسائط)",
         weights: { design: 5, meda: 4 },
-        desc: "Brand identity, UI/UX visual design, illustration, typography, and digital animation.",
-        unis: "UOB • Bahrain Polytechnic • AUBH • ASU • AOU • RUW • UCB"
+        desc: isAr ? "الهوية البصرية، تصميم واجهات المستخدم (UI/UX)، الرسوم التوضيحية، والرسوم المتحركة." : "Brand identity, UI/UX visual design, illustration, typography, and digital animation.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • AUBH • ASU • العربية المفتوحة • الملكية • UCB" : "UOB • Bahrain Polytechnic • AUBH • ASU • AOU • RUW • UCB"
       },
       {
-        title: "B.Sc. in Banking, Finance & FinTech (المصارف والتمويل والتقنية المالية)",
+        title: isAr ? "بكالوريوس المصارف والتمويل والتقنية المالية (Banking, Finance & FinTech)" : "B.Sc. in Banking, Finance & FinTech (المصارف والتمويل والتقنية المالية)",
         weights: { fin: 5, biz: 3, binf: 2, data: 2 },
-        desc: "Corporate finance, investment banking, Islamic finance, financial markets, and FinTech innovation.",
-        unis: "UOB • Bahrain Polytechnic • BIBF • AUBH • Ahlia • KU • RUW • UCB"
+        desc: isAr ? "تمويل الشركات، البنوك الاستثمارية، التمويل الإسلامي، الأسواق المالية، والتقنية المالية." : "Corporate finance, investment banking, Islamic finance, financial markets, and FinTech innovation.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • BIBF • AUBH • الأهلية • المملكة • الملكية • UCB" : "UOB • Bahrain Polytechnic • BIBF • AUBH • Ahlia • KU • RUW • UCB"
       },
       {
-        title: "B.Sc. in Accounting & Auditing (المحاسبة)",
+        title: isAr ? "بكالوريوس المحاسبة والتدقيق (Accounting)" : "B.Sc. in Accounting & Auditing (المحاسبة)",
         weights: { fin: 5, biz: 3 },
-        desc: "Financial reporting, auditing, taxation, managerial accounting, and corporate governance.",
-        unis: "UOB • Bahrain Polytechnic • UTB • ASU • Ahlia • KU • Gulf University • BUB • AOU • BIBF"
+        desc: isAr ? "التقارير المالية، التدقيق المحاسبي، الضرائب، المحاسبة الإدارية، والحوكمة." : "Financial reporting, auditing, taxation, managerial accounting, and corporate governance.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • UTB • ASU • الأهلية • المملكة • الخليج • البريطانية • BIBF" : "UOB • Bahrain Polytechnic • UTB • ASU • Ahlia • KU • Gulf University • BUB • AOU • BIBF"
       },
       {
-        title: "B.B.A. in Business Administration & Management (إدارة الأعمال)",
+        title: isAr ? "بكالوريوس إدارة الأعمال (Business Administration & Management)" : "B.B.A. in Business Administration & Management (إدارة الأعمال)",
         weights: { biz: 5, fin: 2, binf: 2 },
-        desc: "Leadership, operations, entrepreneurship, strategic planning, and organizational management.",
-        unis: "UOB • Bahrain Polytechnic • UTB • AUBH • ASU • Ahlia • KU • Gulf University • BUB • AOU • RUW • UCB"
+        desc: isAr ? "القيادة الإدارية، العمليات، ريادة الأعمال، التخطيط الاستراتيجي، وإدارة المؤسسات." : "Leadership, operations, entrepreneurship, strategic planning, and organizational management.",
+        unis: isAr ? "متوفر في معظم جامعات البحرين الحكومية والخاصة" : "UOB • Bahrain Polytechnic • UTB • AUBH • ASU • Ahlia • KU • Gulf University • BUB • AOU • RUW • UCB"
       },
       {
-        title: "B.Sc. in Digital Marketing & Social Media (التسويق الرقمي)",
+        title: isAr ? "بكالوريوس التسويق الرقمي (Digital Marketing)" : "B.Sc. in Digital Marketing & Social Media (التسويق الرقمي)",
         weights: { biz: 4, meda: 4, design: 2 },
-        desc: "Brand strategy, consumer psychology, digital campaigns, SEO, and social media analytics.",
-        unis: "UOB • Bahrain Polytechnic • UTB • AUBH • Ahlia • BUB • AOU • RUW • UCB"
+        desc: isAr ? "استراتيجيات العلامات التجارية، سلوك المستهلك، الحملات الرقمية، وتحليل منصات التواصل." : "Brand strategy, consumer psychology, digital campaigns, SEO, and social media analytics.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • UTB • AUBH • الأهلية • البريطانية • الملكية • UCB" : "UOB • Bahrain Polytechnic • UTB • AUBH • Ahlia • BUB • AOU • RUW • UCB"
       },
       {
-        title: "Bachelor of International Logistics & Supply Chain (إدارة اللوجستيات)",
+        title: isAr ? "بكالوريوس إدارة اللوجستيات وسلاسل الإمداد (Logistics Management)" : "Bachelor of International Logistics & Supply Chain (إدارة اللوجستيات)",
         weights: { biz: 4, fin: 2, eng: 1 },
-        desc: "Global trade, maritime & air freight, procurement, inventory optimization, and supply chain systems.",
-        unis: "Bahrain Polytechnic • UTB (International Business)"
+        desc: isAr ? "التجارة العالمية، الشحن البحري والجوي، المشتريات، وإدارة المخزون وسلاسل الإمداد." : "Global trade, maritime & air freight, procurement, inventory optimization, and supply chain systems.",
+        unis: isAr ? "بوليتكنك البحرين • جامعة التكنولوجيا البحرين (الأعمال الدولية)" : "Bahrain Polytechnic • UTB (International Business)"
       },
       {
-        title: "B.Sc. in Human Resource Management (إدارة الموارد البشرية)",
+        title: isAr ? "بكالوريوس إدارة الموارد البشرية (Human Resource Management)" : "B.Sc. in Human Resource Management (إدارة الموارد البشرية)",
         weights: { biz: 4, hum: 4 },
-        desc: "Talent acquisition, organizational psychology, training, compensation, and Bahrain labor law.",
-        unis: "Bahrain Polytechnic • AUBH • Gulf University • RUW"
+        desc: isAr ? "استقطاب الكفاءات، علم النفس التنظيمي، التدريب والتطوير، وقانون العمل البحريني." : "Talent acquisition, organizational psychology, training, compensation, and Bahrain labor law.",
+        unis: isAr ? "بوليتكنك البحرين • AUBH • جامعة الخليج • الجامعة الملكية للبنات" : "Bahrain Polytechnic • AUBH • Gulf University • RUW"
       },
       {
-        title: "Bachelor of Laws - LLB (الحقوق / القانون)",
+        title: isAr ? "بكالوريوس الحقوق / القانون (Bachelor of Laws - LLB)" : "Bachelor of Laws - LLB (الحقوق / القانون)",
         weights: { law: 5, hum: 3, biz: 1 },
-        desc: "Constitutional, civil, commercial, and international law, legal advocacy, and judicial procedures.",
-        unis: "UOB • ASU • Kingdom University • Gulf University • RUW"
+        desc: isAr ? "القانون الدستوري والمدني والتجاري والدولي، المحاماة، والإجراءات القضائية." : "Constitutional, civil, commercial, and international law, legal advocacy, and judicial procedures.",
+        unis: isAr ? "جامعة البحرين • العلوم التطبيقية (ASU) • المملكة • الخليج • الملكية" : "UOB • ASU • Kingdom University • Gulf University • RUW"
       },
       {
-        title: "B.A. in Mass Communication, Digital Media & Film (الإعلام والصحافة والأفلام)",
+        title: isAr ? "بكالوريوس الإعلام والصحافة والأفلام (Mass Communication & Film)" : "B.A. in Mass Communication, Digital Media & Film (الإعلام والصحافة والأفلام)",
         weights: { meda: 5, design: 2, hum: 2 },
-        desc: "Journalism, public relations, TV/radio production, digital storytelling, and filmmaking.",
-        unis: "UOB • Bahrain Polytechnic • Ahlia • Gulf University • UCB"
+        desc: isAr ? "الصحافة، العلاقات العامة، الإنتاج التلفزيوني والإذاعي، وصناعة الأفلام." : "Journalism, public relations, TV/radio production, digital storytelling, and filmmaking.",
+        unis: isAr ? "جامعة البحرين • بوليتكنك • الجامعة الأهلية • جامعة الخليج • UCB" : "UOB • Bahrain Polytechnic • Ahlia • Gulf University • UCB"
       },
       {
-        title: "B.A. in English / Arabic Language & Literature (اللغات والآداب والترجمة)",
+        title: isAr ? "بكالوريوس اللغات والآداب والترجمة (Languages & Literature)" : "B.A. in English / Arabic Language & Literature (اللغات والآداب والترجمة)",
         weights: { hum: 5, meda: 2, law: 1 },
-        desc: "Linguistics, translation, literature, creative writing, and cross-cultural communication.",
-        unis: "UOB • AOU • BTC"
+        desc: isAr ? "اللغويات، الترجمة، الأدب الإنجليزي والعربي، الكتابة الإبداعية، والتواصل الثقافي." : "Linguistics, translation, literature, creative writing, and cross-cultural communication.",
+        unis: isAr ? "جامعة البحرين • الجامعة العربية المفتوحة • كلية البحرين للمعلمين" : "UOB • AOU • BTC"
       },
       {
-        title: "B.A. in Psychology, Sociology & Social Work (علم النفس وعلم الاجتماع)",
+        title: isAr ? "بكالوريوس علم النفس وعلم الاجتماع (Psychology & Sociology)" : "B.A. in Psychology, Sociology & Social Work (علم النفس وعلم الاجتماع)",
         weights: { hum: 5, med: 2 },
-        desc: "Human behavior, mental health counseling, community development, and social research.",
-        unis: "UOB (College of Arts)"
+        desc: isAr ? "السلوك الإنساني، الإرشاد النفسي، التنمية المجتمعية، والخدمة الاجتماعية." : "Human behavior, mental health counseling, community development, and social research.",
+        unis: isAr ? "جامعة البحرين (كلية الآداب)" : "UOB (College of Arts)"
       },
       {
-        title: "B.Ed. in Education & Teaching (التربية والتعليم)",
+        title: isAr ? "بكالوريوس التربية والتعليم (Education & Teaching)" : "B.Ed. in Education & Teaching (التربية والتعليم)",
         weights: { hum: 5, sci: 1 },
-        desc: "Modern pedagogy, curriculum design, classroom leadership, and K-12 subject specialization.",
-        unis: "Bahrain Teacher College (BTC) • UOB (Physical Education)"
+        desc: isAr ? "طرق التدريس الحديثة، تصميم المناهج، القيادة الصفية، والتخصصات التربوية." : "Modern pedagogy, curriculum design, classroom leadership, and K-12 subject specialization.",
+        unis: isAr ? "كلية البحرين للمعلمين (BTC) • جامعة البحرين (التربية الرياضية)" : "Bahrain Teacher College (BTC) • UOB (Physical Education)"
       },
       {
-        title: "B.Sc. in Actuarial Science, Mathematics & Sciences (العلوم الاكتوارية والرياضيات)",
+        title: isAr ? "بكالوريوس العلوم الاكتوارية والرياضيات (Actuarial Science & Math)" : "B.Sc. in Actuarial Science, Mathematics & Sciences (العلوم الاكتوارية والرياضيات)",
         weights: { sci: 5, fin: 3, data: 3 },
-        desc: "Statistical risk modeling, insurance mathematics, physics, chemistry, and biological sciences.",
-        unis: "UOB (College of Science)"
+        desc: isAr ? "النمذجة الإحصائية للمخاطر، رياضيات التأمين، الفيزياء، الكيمياء، وعلوم الحياة." : "Statistical risk modeling, insurance mathematics, physics, chemistry, and biological sciences.",
+        unis: isAr ? "جامعة البحرين (كلية العلوم)" : "UOB (College of Science)"
       }
     ];
 
@@ -593,7 +595,9 @@
       const qObj = questions[currentIdx];
       document.getElementById('qCategory').textContent = qObj.cat;
       document.getElementById('qText').textContent = qObj.q;
-      document.getElementById('qCounter').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      document.getElementById('qCounter').textContent = isAr
+        ? `السؤال ${currentIdx + 1} من ${questions.length}`
+        : `Question ${currentIdx + 1} of ${questions.length}`;
       
       const pct = Math.round(((currentIdx + 1) / questions.length) * 100);
       document.getElementById('qPercent').textContent = `${pct}%`;
@@ -601,7 +605,7 @@
 
       const container = document.getElementById('optionsContainer');
       container.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = isAr ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
 
       qObj.opts.forEach((opt, idx) => {
         const btn = document.createElement('button');
@@ -612,16 +616,22 @@
         container.appendChild(btn);
       });
 
-      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      const prevBtn = document.getElementById('prevBtn');
+      prevBtn.disabled = currentIdx === 0;
+      prevBtn.textContent = isAr ? 'السابق →' : '← Previous';
+
       const nextBtn = document.getElementById('nextBtn');
       nextBtn.disabled = userAnswers[currentIdx] === null;
-      nextBtn.textContent = currentIdx === questions.length - 1 ? 'Show Top 10 Majors 🎯' : 'Next Question →';
+      if (currentIdx === questions.length - 1) {
+        nextBtn.textContent = isAr ? 'عرض أفضل 10 تخصصات 🎯' : 'Show Top 10 Majors 🎯';
+      } else {
+        nextBtn.textContent = isAr ? '← السؤال التالي' : 'Next Question →';
+      }
     }
 
     function selectOption(optIdx) {
       userAnswers[currentIdx] = optIdx;
       renderQuestion();
-      // Auto-advance smoothly after a short visual confirmation
       setTimeout(() => {
         if (currentIdx < questions.length - 1) {
           currentIdx++;
@@ -662,14 +672,13 @@
         }
       });
 
-      // Score each major in catalog using dot-product similarity normalized to percentage
       const ranked = majorCatalog.map(major => {
         let rawScore = 0;
         let maxPossible = 0;
         for (const dim in major.weights) {
           const w = major.weights[dim];
           rawScore += (userScores[dim] || 0) * w;
-          maxPossible += w * 45; // calibration constant for realistic 65%-98% spread
+          maxPossible += w * 45;
         }
         let matchPct = Math.min(98, Math.max(58, Math.round((rawScore / maxPossible) * 100 + 28)));
         return { ...major, rawScore, matchPct };
@@ -678,7 +687,6 @@
       ranked.sort((a, b) => b.rawScore - a.rawScore);
       const top10 = ranked.slice(0, 10);
 
-      // Ensure descending percentages look clean and realistic
       for (let i = 1; i < top10.length; i++) {
         if (top10[i].matchPct >= top10[i - 1].matchPct) {
           top10[i].matchPct = Math.max(60, top10[i - 1].matchPct - (i % 2 === 0 ? 2 : 1));
@@ -691,8 +699,12 @@
     function displayResults(top10) {
       document.getElementById('quizBox').style.display = 'none';
       document.getElementById('progressWrap').style.display = 'none';
-      document.querySelector('#quizBanner h1').textContent = '🏆 Your Top 10 Matched Majors';
-      document.querySelector('#quizBanner p').textContent = 'Based on your 30 answers, here are the best university programs in Bahrain for you:';
+      document.querySelector('#quizBanner h1').textContent = isAr
+        ? '🏆 أفضل 10 تخصصات مناسبة لك'
+        : '🏆 Your Top 10 Matched Majors';
+      document.querySelector('#quizBanner p').textContent = isAr
+        ? 'بناءً على إجاباتك الـ 30، هذه أفضل التخصصات الجامعية المناسبة لك في البحرين:'
+        : 'Based on your 30 answers, here are the best university programs in Bahrain for you:';
 
       const resultsBox = document.getElementById('resultsBox');
       resultsBox.style.display = 'flex';
@@ -700,17 +712,25 @@
         <div class="result-card ${i === 0 ? 'top-pick' : ''}">
           <div class="res-top">
             <div>
-              <span class="rank-tag">${i === 0 ? '🥇 #1 Best Match' : '#' + (i + 1) + ' Match'}</span>
+              <span class="rank-tag">${
+                isAr
+                  ? (i === 0 ? '🥇 الخيار الأول الأنسب لك' : 'الترتيب #' + (i + 1))
+                  : (i === 0 ? '🥇 #1 Best Match' : '#' + (i + 1) + ' Match')
+              }</span>
               <div class="res-major">${m.title}</div>
             </div>
-            <span class="match-pill">${m.matchPct}% Match</span>
+            <span class="match-pill">${isAr ? 'تطابق ' + m.matchPct + '%' : m.matchPct + '% Match'}</span>
           </div>
           <p class="res-desc">${m.desc}</p>
-          <div class="res-unis">🏛️ Available at: ${m.unis}</div>
-          <a href="browse.html" class="browse-major-btn">Explore in Universities Directory →</a>
+          <div class="res-unis">${isAr ? '🏛️ متوفر في: ' : '🏛️ Available at: '}${m.unis}</div>
+          <a href="browse.html" class="browse-major-btn">${
+            isAr ? 'استكشف في دليل الجامعات ←' : 'Explore in Universities Directory →'
+          }</a>
         </div>
       `).join('') + `
-        <button type="button" class="retake-btn" onclick="retakeQuiz()">🔄 Retake Quiz</button>
+        <button type="button" class="retake-btn" onclick="retakeQuiz()">${
+          isAr ? '🔄 إعادة الاختبار' : '🔄 Retake Quiz'
+        }</button>
       `;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -722,8 +742,12 @@
       document.getElementById('resultsBox').style.display = 'none';
       document.getElementById('quizBox').style.display = 'flex';
       document.getElementById('progressWrap').style.display = 'flex';
-      document.querySelector('#quizBanner h1').textContent = '🎯 Discover Your Ideal Major';
-      document.querySelector('#quizBanner p').textContent = "Answer 30 tailored questions to match your personality, strengths, and career goals with Bahrain's 170+ university programs.";
+      document.querySelector('#quizBanner h1').textContent = isAr
+        ? '🎯 اكتشف تخصصك الجامعي المثالي'
+        : '🎯 Discover Your Ideal Major';
+      document.querySelector('#quizBanner p').textContent = isAr
+        ? 'أجب على 30 سؤالاً مصمماً لمطابقة شخصيتك ونقاط قوتك وأهدافك المهنية مع أكثر من 170 تخصصاً في البحرين.'
+        : "Answer 30 tailored questions to match your personality, strengths, and career goals with Bahrain's 170+ university programs.";
       renderQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -756,6 +780,7 @@
   <script>
     if (localStorage.getItem('pathFinderDark') === 'true') document.body.classList.add('dark-mode');
   </script>
-<script src="lang.js"></script>
+
+  <script src="lang.js"></script>
 </body>
 </html>
