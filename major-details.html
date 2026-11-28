@@ -65,7 +65,7 @@
   <nav class="navbar">
     <a href="campus-tours.html">Universities</a>
     <a href="index.html">Home</a>
-    <a href="#">More</a>
+    <a href="more.html">More</a>
   </nav>
 
   <script>
@@ -75,6 +75,18 @@
     document.getElementById('sysName').textContent = params.get('sys') || '2 Semesters / Year';
     document.getElementById('feeValue').textContent = params.get('fee') || 'Check University';
     document.getElementById('officialUniLink').href = params.get('url') || 'browse.html';
+  </script>
+
+  <style>
+    body.dark-mode { background-color: #121212 !important; color: #f1f3f5 !important; }
+    body.dark-mode .hero-card { background-color: #1e1e24 !important; color: #f1f3f5 !important; box-shadow: 0 6px 18px rgba(0,0,0,0.4) !important; }
+    body.dark-mode .major-title, body.dark-mode .info-value { color: #ffffff !important; }
+    body.dark-mode .info-item { background-color: #2b2d42 !important; }
+    body.dark-mode .info-label { color: #adb5bd !important; }
+    body.dark-mode .uni-badge { background-color: #3a1d24 !important; color: #ff758f !important; }
+  </style>
+  <script>
+    if (localStorage.getItem('pathFinderDark') === 'true') document.body.classList.add('dark-mode');
   </script>
 
 </body>
