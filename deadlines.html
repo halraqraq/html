@@ -26,9 +26,8 @@
     .uni-name { font-size: 15px; font-weight: 700; color: #2b2d42; }
     .uni-sector { font-size: 11.5px; color: #8d99ae; font-weight: 600; margin-top: 2px; }
 
-    .badge { padding: 5px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .badge { padding: 5px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge-open { background: #e6fcf5; color: #0ca678; border: 1px solid #c3fae8; }
-    .badge-soon { background: #fff9db; color: #f08c00; border: 1px solid #ffec99; }
     .badge-closed { background: #fff5f5; color: #e03131; border: 1px solid #ffc9c9; }
 
     .date-box { background: #f8f9fa; padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; border: 1px solid #edf2f4; }
@@ -56,7 +55,6 @@
       <div class="status-pills">
         <button class="pill-btn active" onclick="setStatusFilter('all', this)">All (16)</button>
         <button class="pill-btn" onclick="setStatusFilter('open', this)">🟢 Open</button>
-        <button class="pill-btn" onclick="setStatusFilter('soon', this)">🟡 Soon</button>
         <button class="pill-btn" onclick="setStatusFilter('closed', this)">🔴 Closed</button>
       </div>
     </section>
@@ -84,43 +82,43 @@
         sector: "Public • Sakhir & Isa Town",
         status: "closed",
         statusText: "Closed",
-        window: "Last Cycle Ended: 10/08/2026",
-        intake: "Next Annual Intake: Summer 2027",
+        window: "01/06/2026 – 10/08/2026",
+        intake: "Fall 2027/2028 Cycle",
         url: "https://www.uob.edu.bh/"
       },
       {
         name: "Bahrain Polytechnic",
         sector: "Public • Isa Town",
         status: "open",
-        statusText: "Open Now",
-        window: "10/11/2026 – 20/12/2026 (Apprenticeship)",
-        intake: "Bachelor Cycle: Jan – May 2027",
+        statusText: "Open",
+        window: "10/11/2026 – 20/12/2026",
+        intake: "Sem 2 / Fall Bachelor",
         url: "https://www.polytechnic.bh/"
       },
       {
         name: "University of Technology Bahrain (UTB)",
         sector: "Private • Salmabad",
         status: "open",
-        statusText: "Open Now",
-        window: "Open Year-Round (3 Trimesters/Year)",
+        statusText: "Open",
+        window: "Year-Round (3 Trimesters)",
         intake: "Next Trimester Intake",
         url: "https://www.utb.edu.bh/"
       },
       {
         name: "Arabian Gulf University (AGU)",
         sector: "Public (GCC) • Manama",
-        status: "soon",
-        statusText: "10/01/2027",
-        window: "10/01/2027 – 14/01/2027 (Sem 2 Reg)",
-        intake: "New Medical Intake: Jul – Aug 2027",
+        status: "closed",
+        statusText: "Closed",
+        window: "10/01/2027 – 14/01/2027",
+        intake: "Sem 2 Reg / Fall 2027",
         url: "https://www.agu.edu.bh/"
       },
       {
         name: "RCSI Bahrain",
         sector: "Private • Busaiteen",
         status: "open",
-        statusText: "Open Now",
-        window: "MD Deadline: 31/01/2027 | Nursing: Open",
+        statusText: "Open",
+        window: "01/11/2026 – 31/01/2027",
         intake: "September 2027 Intake",
         url: "https://www.rcsi.com/bahrain/"
       },
@@ -128,17 +126,17 @@
         name: "American University of Bahrain (AUBH)",
         sector: "Private • Riffa",
         status: "open",
-        statusText: "Open Now",
-        window: "Until 24/01/2027 (Ext: 04/02/2027)",
-        intake: "Spring Semester (Starts 24/01/2027)",
+        statusText: "Open",
+        window: "01/11/2026 – 24/01/2027",
+        intake: "Spring Semester 2027",
         url: "https://aubh.edu.bh/"
       },
       {
         name: "Applied Science University (ASU)",
         sector: "Private • East Al-Ekir",
         status: "open",
-        statusText: "Open Now",
-        window: "Open for Second Semester 2026/2027",
+        statusText: "Open",
+        window: "01/11/2026 – 31/01/2027",
         intake: "Spring Semester 2027",
         url: "https://www.asu.edu.bh/"
       },
@@ -146,17 +144,17 @@
         name: "Ahlia University (AU)",
         sector: "Private • Manama",
         status: "open",
-        statusText: "Open Now",
-        window: "Open until Mid-January 2027",
-        intake: "Second (Spring) Semester 2027",
+        statusText: "Open",
+        window: "01/11/2026 – 15/01/2027",
+        intake: "Spring Semester 2027",
         url: "https://www.ahlia.edu.bh/"
       },
       {
         name: "Kingdom University (KU)",
         sector: "Private • Riffa",
         status: "open",
-        statusText: "Open Now",
-        window: "Open for AY 2026/2027 Second Semester",
+        statusText: "Open",
+        window: "01/11/2026 – 31/01/2027",
         intake: "Spring Semester 2027",
         url: "https://www.ku.edu.bh/"
       },
@@ -164,8 +162,8 @@
         name: "Gulf University (GU)",
         sector: "Private • Sanad",
         status: "open",
-        statusText: "Open Now",
-        window: "Open for Second Semester 2026/2027",
+        statusText: "Open",
+        window: "01/11/2026 – 31/01/2027",
         intake: "Spring Semester 2027",
         url: "https://www.gulfuniversity.edu.bh/"
       },
@@ -173,53 +171,53 @@
         name: "Arab Open University (AOU)",
         sector: "Private • A'ali",
         status: "open",
-        statusText: "Open Now",
+        statusText: "Open",
         window: "15/11/2026 – 18/02/2027",
-        intake: "Classes Start: 14/02/2027",
+        intake: "Second Semester 2027",
         url: "https://www.aou.org.bh/"
       },
       {
         name: "Bahrain Institute of Banking & Finance (BIBF)",
         sector: "Semi-Government • Bahrain Bay",
         status: "open",
-        statusText: "Open Now",
+        statusText: "Open",
         window: "24/11/2026 – 31/08/2027",
-        intake: "September 2027 Intake (AY 2027/2028)",
+        intake: "September 2027 Intake",
         url: "https://www.bibf.com/"
       },
       {
         name: "British University of Bahrain (BUB)",
         sector: "Private • Saar",
         status: "open",
-        statusText: "Always Open",
-        window: "Rolling Admission (01/2027 & 09/2027)",
-        intake: "January 2027 / September 2027",
+        statusText: "Open",
+        window: "Year-Round (Jan & Sep)",
+        intake: "January / September 2027",
         url: "https://www.bub.bh/"
       },
       {
         name: "University College of Bahrain (UCB)",
         sector: "Private • Saar",
         status: "open",
-        statusText: "Open Now",
+        statusText: "Open",
         window: "15/11/2026 – 04/02/2027",
-        intake: "Spring Semester (Starts 04/02/2027)",
+        intake: "Spring Semester 2027",
         url: "https://www.ucb.edu.bh/"
       },
       {
         name: "Royal University for Women (RUW)",
         sector: "Private • Riffa",
         status: "open",
-        statusText: "Open Now",
-        window: "Open until Early February 2027",
-        intake: "Second (Spring) Semester 2027",
+        statusText: "Open",
+        window: "01/11/2026 – 01/02/2027",
+        intake: "Spring Semester 2027",
         url: "https://www.ruw.edu.bh/"
       },
       {
         name: "Euro University of Bahrain (EUB)",
         sector: "Private • Saar",
         status: "open",
-        statusText: "Open Now",
-        window: "Starts: 25/01/2027 (Biz/Law) | 18/04/2027 (CS)",
+        statusText: "Open",
+        window: "01/11/2026 – 25/01/2027",
         intake: "Semester 2 (2027 Intakes)",
         url: "https://www.eub.edu.bh/"
       }
@@ -251,7 +249,7 @@
       }
 
       container.innerHTML = filtered.map(u => {
-        const badgeClass = u.status === 'open' ? 'badge-open' : (u.status === 'soon' ? 'badge-soon' : 'badge-closed');
+        const badgeClass = u.status === 'open' ? 'badge-open' : 'badge-closed';
         return `
           <div class="deadline-card">
             <div class="card-top">
