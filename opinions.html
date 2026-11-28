@@ -21,7 +21,9 @@
     .opinion-card { background-color: #ffffff; min-height: 135px; border-radius: 22px; padding: 18px 20px; width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #edf2f4; display: flex; flex-direction: column; gap: 10px; }
     
     .op-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid #f1f3f5; padding-bottom: 10px; }
+    .op-title-wrap { display: flex; flex-direction: column; gap: 4px; }
     .op-major { font-size: 15px; font-weight: 700; color: #d90429; }
+    .op-uni { font-size: 12px; font-weight: 700; color: #2b2d42; background: #fff0f3; padding: 3px 9px; border-radius: 8px; display: inline-block; align-self: flex-start; }
     .op-badge { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; color: #495057; white-space: nowrap; }
     .del-btn { background-color: #ffe3e3; color: #d90429; border: 1px solid #ffc9c9; padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .del-btn:hover { background-color: #d90429; color: white; }
@@ -35,142 +37,23 @@
     .navbar { background-color: #d90429; height: 60px; display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: auto; position: sticky; bottom: 0; z-index: 100; }
     .navbar a { color: white; text-decoration: none; font-size: 14px; font-weight: 600; opacity: 0.9; }
 
-    select.native-hidden-select {
-      display: none !important;
-    }
-
-    .fancy-dd-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .fancy-dd-btn {
-      background: #ffffff;
-      color: #2b2d42;
-      padding: 11px 15px;
-      border-radius: 15px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-
-    .fancy-dd-btn:hover,
-    .fancy-dd-wrap.open .fancy-dd-btn {
-      border-color: #2b2d42;
-    }
-
-    .fancy-dd-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
-
-    .fancy-dd-icon {
-      font-size: 11px;
-      color: #d90429;
-      transition: transform 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .fancy-dd-wrap.open .fancy-dd-icon {
-      transform: rotate(180deg);
-    }
-
-    .fancy-dd-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      width: 100%;
-      min-width: 280px;
-      background: #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
-      border: 1px solid #edf2f4;
-      z-index: 9999;
-      overflow: hidden;
-      animation: ddPop 0.16s ease-out;
-    }
-
-    .fancy-dd-wrap.open .fancy-dd-menu {
-      display: block;
-    }
-
-    @keyframes ddPop {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fancy-dd-search-box {
-      padding: 10px;
-      background: #f8f9fa;
-      border-bottom: 1px solid #edf2f4;
-    }
-
-    .fancy-dd-search {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #dee2e6;
-      font-size: 13px;
-      outline: none;
-      color: #2b2d42;
-    }
-
-    .fancy-dd-search:focus {
-      border-color: #d90429;
-    }
-
-    .fancy-dd-list {
-      max-height: 270px;
-      overflow-y: auto;
-      list-style: none;
-      margin: 0;
-      padding: 6px;
-    }
-
-    .fancy-dd-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .fancy-dd-list::-webkit-scrollbar-thumb {
-      background: #d0d7de;
-      border-radius: 10px;
-    }
-
-    .fancy-dd-item {
-      padding: 9px 12px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #2b2d42;
-      cursor: pointer;
-      transition: 0.15s;
-      margin-bottom: 2px;
-      line-height: 1.4;
-    }
-
-    .fancy-dd-item:hover {
-      background: #fff0f3;
-      color: #d90429;
-      padding-left: 16px;
-    }
-
-    .fancy-dd-item.active {
-      background: linear-gradient(135deg, #ef233c, #d90429);
-      color: #ffffff;
-      font-weight: 700;
-    }
+    select.native-hidden-select { display: none !important; }
+    .fancy-dd-wrap { position: relative; flex: 1; min-width: 0; }
+    .fancy-dd-btn { background: #ffffff; color: #2b2d42; padding: 11px 15px; border-radius: 15px; font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; border: 2px solid transparent; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08); transition: all 0.2s ease; user-select: none; }
+    .fancy-dd-btn:hover, .fancy-dd-wrap.open .fancy-dd-btn { border-color: #2b2d42; }
+    .fancy-dd-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .fancy-dd-icon { font-size: 11px; color: #d90429; transition: transform 0.25s ease; flex-shrink: 0; }
+    .fancy-dd-wrap.open .fancy-dd-icon { transform: rotate(180deg); }
+    .fancy-dd-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 100%; min-width: 280px; background: #ffffff; border-radius: 18px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18); border: 1px solid #edf2f4; z-index: 9999; overflow: hidden; animation: ddPop 0.16s ease-out; }
+    .fancy-dd-wrap.open .fancy-dd-menu { display: block; }
+    @keyframes ddPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .fancy-dd-search-box { padding: 10px; background: #f8f9fa; border-bottom: 1px solid #edf2f4; }
+    .fancy-dd-search { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid #dee2e6; font-size: 13px; outline: none; color: #2b2d42; }
+    .fancy-dd-search:focus { border-color: #d90429; }
+    .fancy-dd-list { max-height: 270px; overflow-y: auto; list-style: none; margin: 0; padding: 6px; }
+    .fancy-dd-item { padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 500; color: #2b2d42; cursor: pointer; transition: 0.15s; margin-bottom: 2px; line-height: 1.4; }
+    .fancy-dd-item:hover { background: #fff0f3; color: #d90429; padding-left: 16px; }
+    .fancy-dd-item.active { background: linear-gradient(135deg, #ef233c, #d90429); color: #ffffff; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -186,7 +69,7 @@
     </section>
 
     <div class="results-info">
-      <span id="opinionsCount">Showing experiences</span>
+      <span id="opinionsCount">Showing 80 experiences</span>
       <span>Real student reviews</span>
     </div>
 
@@ -280,27 +163,103 @@
       selectEl.appendChild(opt);
     });
 
+    // 80 Diverse Student Opinions across all 16 Bahrain Universities
     const defaultOpinions = [
-      {
-        major: "Business Informatics (معلوماتية الأعمال)",
-        status: "Senior Student",
-        year: "2026",
-        hardest: "Balancing programming courses with business analysis and system design projects.",
-        nature: "60% Practical (coding, databases, web dev) & 40% Business Theory",
-        jobs: "Systems Analyst, Business Analyst, Web Developer, IT Project Coordinator",
-        advice: "Focus on building real projects in HTML/JS and databases early—it helps a lot in your graduation project and internships!",
-        isDefault: true
-      },
-      {
-        major: "Computer Science (علوم الحاسوب)",
-        status: "Graduate",
-        year: "2025",
-        hardest: "Data Structures, Algorithms, and Discrete Mathematics in the second year.",
-        nature: "Mostly practical coding labs, problem solving, and technical exams.",
-        jobs: "Software Engineer, Full-Stack Developer, Cyber Security Analyst",
-        advice: "Practice coding every week outside university assignments and upload your work to GitHub.",
-        isDefault: true
-      }
+      // --- 1 to 10: IT & Computing ---
+      { major: "Business Informatics (معلوماتية الأعمال)", uni: "University of Technology Bahrain (UTB)", status: "Senior Student", year: "2026", hardest: "Balancing coding labs with business system analysis and trimester pace.", nature: "60% Practical coding/databases & 40% Business management", jobs: "Systems Analyst, Web Developer, IT Project Coordinator", advice: "Build real web projects early—it makes your graduation project and internship much easier.", isDefault: true },
+      { major: "Computer Science (علوم الحاسوب)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Data Structures, Algorithms, and Discrete Math in second year.", nature: "70% Practical coding & 30% Theoretical math/logic", jobs: "Software Engineer, Backend Developer, AI Engineer", advice: "Practice problem solving on LeetCode and upload all your projects on GitHub.", isDefault: true },
+      { major: "Computer Science (علوم الحاسوب)", uni: "American University of Bahrain (AUBH)", status: "Current Student", year: "2026", hardest: "Operating Systems and Software Engineering group sprints.", nature: "65% Hands-on labs & 35% Theory", jobs: "Full-Stack Developer, Product Engineer, Tech Consultant", advice: "Take advantage of the small class sizes and ask professors for research opportunities.", isDefault: true },
+      { major: "Computer Science (علوم الحاسوب)", uni: "British University of Bahrain (BUB)", status: "Senior Student", year: "2026", hardest: "UK-style independent coursework and final year dissertation.", nature: "75% Coursework & coding projects, 25% Exams", jobs: "Software Developer, Cloud Engineer, Systems Architect", advice: "Start your Salford coursework early; time management is everything here.", isDefault: true },
+      { major: "Computer Science (علوم الحاسوب)", uni: "Applied Science University (ASU)", status: "Graduate", year: "2025", hardest: "Database design and Object-Oriented Programming.", nature: "60% Practical labs & 40% Theory", jobs: "Application Developer, Database Admin, IT Specialist", advice: "Focus on Java and SQL fundamentals from your very first semester.", isDefault: true },
+      { major: "Cyber Security (الأمن السيبراني)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Network penetration testing labs and incident response simulations.", nature: "85% Practical PBL labs & 15% Theory", jobs: "SOC Analyst, Penetration Tester, Information Security Officer", advice: "Get CompTIA Security+ alongside your degree—Polytechnic prepares you well for it.", isDefault: true },
+      { major: "Cyber Security (الأمن السيبراني)", uni: "University of Bahrain (UOB)", status: "Current Student", year: "2026", hardest: "Cryptography math and network security protocols.", nature: "65% Practical labs & 35% Theory", jobs: "Cyber Security Analyst, Network Defender, Security Auditor", advice: "Join Capture The Flag (CTF) competitions in Bahrain to stand out to employers.", isDefault: true },
+      { major: "Cyber Security (الأمن السيبراني)", uni: "Arab Open University (AOU)", status: "Graduate", year: "2025", hardest: "Self-study discipline with blended learning schedules.", nature: "60% Practical labs & 40% Self-paced study", jobs: "IT Security Specialist, Network Administrator", advice: "Perfect if you work part-time, just make sure you never miss lab sessions.", isDefault: true },
+      { major: "ICT - Programming (تقنية المعلومات - البرمجة)", uni: "Bahrain Polytechnic", status: "Graduate", year: "2025", hardest: "Industry Project in the final year with real Bahraini companies.", nature: "90% Practical project-based learning (PBL)", jobs: "Full-Stack Web Developer, Mobile App Developer", advice: "Polytechnic treats you like an employee from day one—treat every project like a real client job.", isDefault: true },
+      { major: "Information Technology (تقنية المعلومات)", uni: "Ahlia University", status: "Senior Student", year: "2026", hardest: "Distributed systems and mobile app development deadlines.", nature: "65% Practical & 35% Theory", jobs: "IT Consultant, Web Developer, Systems Support Engineer", advice: "Build a strong portfolio of mobile and web apps before your internship semester.", isDefault: true },
+
+      // --- 11 to 20: More IT, Data & Engineering ---
+      { major: "Information Technology (تقنية المعلومات)", uni: "Royal University for Women (RUW)", status: "Current Student", year: "2026", hardest: "Web programming and enterprise database integration.", nature: "60% Practical & 40% Theory", jobs: "UI/UX Developer, IT Analyst, Digital Transformation Specialist", advice: "Supportive environment and great mentorship for women entering tech in Bahrain.", isDefault: true },
+      { major: "Information Technology (تقنية المعلومات)", uni: "University College of Bahrain (UCB)", status: "Graduate", year: "2025", hardest: "Network administration and capstone system implementation.", nature: "60% Practical & 40% Theory", jobs: "IT Systems Administrator, Business Tech Analyst", advice: "Combine your IT electives with business courses for wider job options.", isDefault: true },
+      { major: "Information Systems (نظم المعلومات)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "System Analysis & Design and Enterprise Resource Planning (ERP).", nature: "55% Practical & 45% Business/Systems Theory", jobs: "Business Systems Analyst, ERP Consultant, IT Auditor", advice: "Great middle ground if you like tech but don't want heavy hardware/calculus.", isDefault: true },
+      { major: "Software Engineering (هندسة البرمجيات)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Software testing, architecture patterns, and large team projects.", nature: "75% Practical software development & 25% Theory", jobs: "Software Architect, QA Automation Engineer, Backend Developer", advice: "Learn Git, Docker, and clean code principles early on.", isDefault: true },
+      { major: "Data Analytics & AI (تحليل البيانات والذكاء الاصطناعي)", uni: "Bahrain Institute of Banking and Finance (BIBF)", status: "Senior Student", year: "2026", hardest: "Statistical modeling, Python machine learning, and financial datasets.", nature: "70% Practical data labs & 30% Business analytics", jobs: "Data Scientist, Business Intelligence Analyst, FinTech Analyst", advice: "Master Python, SQL, and Power BI—banks in Bahrain Bay actively hire for these skills.", isDefault: true },
+      { major: "Computer Engineering (هندسة الحاسوب)", uni: "American University of Bahrain (AUBH)", status: "Senior Student", year: "2026", hardest: "Embedded systems, digital logic design, and microprocessors.", nature: "70% Hardware/Software labs & 30% Theory", jobs: "Embedded Systems Engineer, IoT Developer, Network Engineer", advice: "Enjoy working with both circuits and C++ code before choosing this over CS.", isDefault: true },
+      { major: "Civil Engineering (الهندسة المدنية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Structural analysis, reinforced concrete design, and fluid mechanics.", nature: "55% Design/lab work & 45% Engineering math", jobs: "Site Civil Engineer, Structural Designer, Infrastructure Consultant", advice: "Master AutoCAD and Revit early and aim for summer internships at contracting firms.", isDefault: true },
+      { major: "Civil Engineering (الهندسة المدنية)", uni: "British University of Bahrain (BUB)", status: "Current Student", year: "2026", hardest: "Geotechnical engineering and structural modeling reports.", nature: "65% Practical labs/design & 35% Theory", jobs: "Construction Project Engineer, Structural Engineer", advice: "Group site visits and lab testing make complex concepts much easier to understand.", isDefault: true },
+      { major: "Civil Engineering (الهندسة المدنية)", uni: "Applied Science University (ASU)", status: "Graduate", year: "2025", hardest: "Surveying fieldwork and structural steel design.", nature: "60% Practical & 40% Theory", jobs: "Site Engineer, Quantity & Construction Supervisor", advice: "Keep all your engineering mechanics notes—every advanced course builds on them.", isDefault: true },
+      { major: "Mechanical Engineering (الهندسة الميكانيكية)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Thermodynamics, Heat Transfer, and Machine Design.", nature: "60% Workshop/labs & 40% Physics/Math theory", jobs: "Mechanical Engineer (Bapco/Alba), HVAC Engineer, Maintenance Lead", advice: "Learn SolidWorks and MATLAB; they are essential for senior design projects.", isDefault: true },
+
+      // --- 21 to 30: Engineering & Architecture ---
+      { major: "Mechanical Engineering (الهندسة الميكانيكية)", uni: "Bahrain Polytechnic", status: "Graduate", year: "2025", hardest: "CAD/CAM manufacturing projects and fluid power systems.", nature: "85% Hands-on engineering workshops & 15% Theory", jobs: "Plant Maintenance Engineer, Manufacturing Engineer", advice: "You spend a lot of time in real workshops—great if you hate pure textbook memorization.", isDefault: true },
+      { major: "Mechanical Engineering (الهندسة الميكانيكية)", uni: "Gulf University", status: "Current Student", year: "2026", hardest: "Mechanics of materials and CAD simulation labs.", nature: "65% Practical & 35% Theory", jobs: "Mechanical Design Engineer, Operations Engineer", advice: "Participate in engineering competitions and university workshops to build confidence.", isDefault: true },
+      { major: "Mechatronics Engineering (هندسة الميكاترونكس)", uni: "University of Technology Bahrain (UTB)", status: "Senior Student", year: "2026", hardest: "PLC programming, robotics control, and trimester exam pacing.", nature: "75% Robotics/electronics labs & 25% Theory", jobs: "Automation Engineer, Robotics Specialist, Control Systems Engineer", advice: "Experiment with Arduino and PLC kits at home—it turns tough courses into fun projects.", isDefault: true },
+      { major: "Electrical & Electronic Engineering (الهندسة الكهربائية والإلكترونية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Electromagnetics, Signals & Systems, and Power Electronics.", nature: "60% Labs & 40% Advanced calculus/physics", jobs: "Power Systems Engineer (EWA), Telecommunications Engineer", advice: "Form a consistent study group from sophomore year to survive circuit and signal courses.", isDefault: true },
+      { major: "Electrical & Electronic Engineering (الهندسة الكهربائية والإلكترونية)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Industrial automation and high-voltage power labs.", nature: "85% Practical labs & 15% Theory", jobs: "Electrical Commissioning Engineer, Instrumentation Engineer", advice: "Industrial placements in Bahrain's energy sector often turn into full-time offers.", isDefault: true },
+      { major: "Chemical Engineering (الهندسة الكيميائية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Mass & Energy Balance, Reactor Design, and Process Control.", nature: "55% Lab simulations & 45% Chemistry/Math theory", jobs: "Process Engineer (Bapco Energies/GPIC), Water Desalination Engineer", advice: "Learn Aspen HYSYS simulation software well—it's huge in Bahrain's oil & gas industry.", isDefault: true },
+      { major: "Industrial Engineering (الهندسة الصناعية)", uni: "American University of Bahrain (AUBH)", status: "Current Student", year: "2026", hardest: "Operations Research, Supply Chain Optimization, and Six Sigma.", nature: "60% Case studies/simulations & 40% Engineering math", jobs: "Operations Manager, Quality Assurance Engineer, Supply Chain Analyst", advice: "Ideal if you love both engineering efficiency and business management.", isDefault: true },
+      { major: "Environmental Engineering (الهندسة البيئية)", uni: "University of Technology Bahrain (UTB)", status: "Current Student", year: "2026", hardest: "Water treatment chemistry and environmental impact assessments.", nature: "65% Lab testing/fieldwork & 35% Theory", jobs: "Sustainability Engineer, HSE Officer, Environmental Consultant", advice: "Sustainability roles are growing fast in Bahrain—great niche engineering major.", isDefault: true },
+      { major: "Architecture (العمارة)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Architectural Design Studio critiques and sleepless nights before jury.", nature: "85% Studio design & 3D modeling, 15% History/theory", jobs: "Architect, Urban Designer, BIM Coordinator", advice: "Manage your studio schedule weekly and master Rhino, Revit, and Lumion early.", isDefault: true },
+      { major: "Architecture (العمارة)", uni: "Kingdom University (KU)", status: "Graduate", year: "2025", hardest: "Working drawings and sustainable urban planning studios.", nature: "80% Practical studio & 20% Theory", jobs: "Junior Architect, Interior & Exterior Designer", advice: "Keep a clean digital portfolio from your first studio project.", isDefault: true },
+
+      // --- 31 to 40: Design & Medicine ---
+      { major: "Architecture (العمارة)", uni: "Royal University for Women (RUW)", status: "Senior Student", year: "2026", hardest: "Complex spatial geometry and structural integration in senior studio.", nature: "85% Studio & 15% Theory", jobs: "Architect, Design Consultant, Heritage Restoration Specialist", advice: "Studio culture is very collaborative—learn from senior students' models.", isDefault: true },
+      { major: "Interior Design (التصميم الداخلي)", uni: "Ahlia University", status: "Graduate", year: "2025", hardest: "Lighting calculations, material specifications, and CAD detailing.", nature: "80% Studio projects & 20% Theory", jobs: "Interior Designer, Commercial Space Planner, Furniture Designer", advice: "Visit local showrooms in Bahrain to understand real materials and costs.", isDefault: true },
+      { major: "Interior Design (التصميم الداخلي)", uni: "Gulf University", status: "Current Student", year: "2026", hardest: "3ds Max rendering deadlines and acoustic/lighting design.", nature: "75% Practical design & 25% Engineering basics", jobs: "Interior Architect, Fit-Out Project Coordinator", advice: "Invest in a good laptop with a strong GPU before starting second year.", isDefault: true },
+      { major: "Graphic Design (التصميم الجرافيكي)", uni: "Applied Science University (ASU)", status: "Graduate", year: "2025", hardest: "Brand identity systems, typography rules, and client pitch critiques.", nature: "85% Practical Adobe/UI design & 15% Art theory", jobs: "Brand Designer, UI/UX Designer, Art Director", advice: "Start freelancing on small branding projects while studying to build a real portfolio.", isDefault: true },
+      { major: "Multimedia & Visual Design (الوسائط المتعددة والتصميم المرئي)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Interactive UI/UX prototyping and motion graphics deadlines.", nature: "90% Studio & digital production", jobs: "Product Designer (UI/UX), Motion Designer, Creative Director", advice: "Master Figma and After Effects—they will get you hired immediately.", isDefault: true },
+      { major: "Fashion Design (تصميم الأزياء)", uni: "Royal University for Women (RUW)", status: "Graduate", year: "2025", hardest: "Pattern making, draping, and producing a full collection for the fashion show.", nature: "85% Atelier/sewing studio & 15% Fashion business", jobs: "Fashion Designer, Stylist, Luxury Brand Entrepreneur", advice: "RUW's annual fashion show is a massive launchpad—network with local boutiques.", isDefault: true },
+      { major: "Medicine - MD (الطب البشري)", uni: "Arabian Gulf University (AGU)", status: "Senior Student", year: "2026", hardest: "Problem-Based Learning (PBL) blocks and clinical hospital rotations.", nature: "50% Clinical hospital practice & 50% Intensive medical science", jobs: "Medical Doctor (Salmaniya / BDF / King Hamad), Surgeon, Specialist", advice: "Consistency beats cramming—review your PBL cases every single day.", isDefault: true },
+      { major: "Medicine - MD (الطب البشري)", uni: "RCSI Bahrain (Royal College of Surgeons in Ireland)", status: "Current Student", year: "2026", hardest: "OSCE clinical exams and dense anatomy/pharmacology modules.", nature: "55% Clinical simulation & hospital wards, 45% Lectures", jobs: "Physician (Bahrain, Ireland, UK, USA), Clinical Researcher", advice: "Use RCSI's clinical simulation center frequently—it prepares you for real patients.", isDefault: true },
+      { major: "Nursing (التمريض)", uni: "RCSI Bahrain (Royal College of Surgeons in Ireland)", status: "Graduate", year: "2025", hardest: "Balancing hospital shift placements with academic assignments.", nature: "65% Clinical hospital placements & 35% Theory", jobs: "Registered Nurse, ICU/ER Specialist, Healthcare Manager", advice: "Highly respected international degree with immediate employment opportunities.", isDefault: true },
+      { major: "Nursing (التمريض)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Clinical rotations across different hospital wards and pharmacology.", nature: "60% Clinical training & 40% Medical theory", jobs: "Registered Nurse, Community Health Nurse", advice: "Stay calm during clinical assessments and always prioritize patient safety.", isDefault: true },
+
+      // --- 41 to 50: Health Sciences & Law ---
+      { major: "Pharmacy (الصيدلة)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Medicinal Chemistry, Pharmacology, and Pharmacokinetics.", nature: "55% Lab & hospital pharmacy training, 45% Theory", jobs: "Clinical Pharmacist, Community Pharmacist, Pharmaceutical QA", advice: "Understand drug mechanisms instead of just memorizing brand names.", isDefault: true },
+      { major: "Physiotherapy (العلاج الطبيعي)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Musculoskeletal anatomy, neuro-rehabilitation, and practical exams.", nature: "70% Clinical & hands-on therapy labs, 30% Theory", jobs: "Physiotherapist, Sports Rehabilitation Specialist", advice: "Practice assessment techniques on classmates constantly before practical exams.", isDefault: true },
+      { major: "Physiotherapy (العلاج الطبيعي)", uni: "Ahlia University", status: "Graduate", year: "2025", hardest: "Clinical hospital placements and orthopedic rehabilitation cases.", nature: "70% Practical clinical labs & 30% Theory", jobs: "Clinical Physiotherapist, Private Clinic Specialist", advice: "Great facilities and very supportive clinical instructors.", isDefault: true },
+      { major: "Medical Laboratory Sciences (علوم المختبرات الطبية)", uni: "University of Bahrain (UOB)", status: "Current Student", year: "2026", hardest: "Hematology, Microbiology, and Clinical Biochemistry lab accuracy.", nature: "75% Diagnostic lab work & 25% Theory", jobs: "Medical Lab Technologist, Pathology Lab Specialist", advice: "Pay extreme attention to lab safety and diagnostic precision.", isDefault: true },
+      { major: "Law / LLB (الحقوق / القانون)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Civil Law, Commercial Law, and memorizing legal articles accurately.", nature: "25% Moot court/practical & 75% Legal theory & analysis", jobs: "Lawyer, Legal Advisor, Public Prosecutor, Corporate Counsel", advice: "Read real Bahraini Court of Cassation rulings to understand how laws apply.", isDefault: true },
+      { major: "Law / LLB (الحقوق / القانون)", uni: "Applied Science University (ASU)", status: "Senior Student", year: "2026", hardest: "International Commercial Law and legal drafting in English/Arabic.", nature: "35% Moot court & legal clinics, 65% Theory", jobs: "Corporate Lawyer, Legal Researcher, Compliance Officer", advice: "Join the Moot Court competitions—they build massive courtroom confidence.", isDefault: true },
+      { major: "Law / LLB (الحقوق / القانون)", uni: "Kingdom University (KU)", status: "Graduate", year: "2025", hardest: "Administrative Law and Criminal Procedure exams.", nature: "30% Practical legal training & 70% Theory", jobs: "Advocate, Legal Consultant, Government Legal Specialist", advice: "Train at a law firm during summer breaks to connect theory with court procedures.", isDefault: true },
+      { major: "Law / LLB (الحقوق / القانون)", uni: "Royal University for Women (RUW)", status: "Current Student", year: "2026", hardest: "Comparative law and analytical legal essay writing.", nature: "35% Case debates & 65% Legal theory", jobs: "Corporate Legal Counsel, Arbitration Specialist", advice: "Strong focus on commercial and international law in English.", isDefault: true },
+      { major: "Political Science (العلوم السياسية)", uni: "Applied Science University (ASU)", status: "Graduate", year: "2025", hardest: "International Relations theory and diplomatic policy analysis.", nature: "30% Debates/research & 70% Theory", jobs: "Diplomatic Researcher, Public Policy Analyst, Government Affairs", advice: "Follow regional Gulf geopolitics and improve your public speaking and writing.", isDefault: true },
+      { major: "Banking & Finance (المصارف والتمويل)", uni: "Bahrain Institute of Banking and Finance (BIBF)", status: "Graduate", year: "2025", hardest: "Corporate Valuation, Derivatives, and Financial Econometrics.", nature: "55% Financial modeling & 45% Theory", jobs: "Investment Analyst, Corporate Banker, Risk Manager", advice: "BIBF's location in Bahrain Bay and Bangor University degree give huge banking credibility.", isDefault: true },
+
+      // --- 51 to 60: Finance, Accounting & Business ---
+      { major: "Banking & Finance (المصارف والتمويل)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Financial Management, Portfolio Theory, and Statistics.", nature: "50% Quantitative analysis & 50% Theory", jobs: "Credit Analyst, Treasury Officer, Retail/Corporate Banker", advice: "Start preparing for CFA Level 1 in your final year.", isDefault: true },
+      { major: "Banking & Finance (المصارف والتمويل)", uni: "American University of Bahrain (AUBH)", status: "Current Student", year: "2026", hardest: "Financial markets simulation and corporate finance cases.", nature: "60% Case studies & 40% Theory", jobs: "Financial Consultant, Investment Associate", advice: "Use Excel financial modeling shortcuts daily.", isDefault: true },
+      { major: "Islamic Finance (التمويل الإسلامي)", uni: "Bahrain Institute of Banking and Finance (BIBF)", status: "Senior Student", year: "2026", hardest: "Sharia structuring of Sukuk and Islamic banking contracts.", nature: "50% Practical banking cases & 50% Fiqh/Finance theory", jobs: "Islamic Banking Specialist, Sharia Auditor, Sukuk Analyst", advice: "Bahrain is a global hub for Islamic Finance—great career stability.", isDefault: true },
+      { major: "FinTech & Digital Innovation (التقنية المالية والابتكار)", uni: "Bahrain Institute of Banking and Finance (BIBF)", status: "Current Student", year: "2026", hardest: "Blockchain architecture, open banking APIs, and financial regulation.", nature: "70% Tech & FinTech labs, 30% Finance theory", jobs: "FinTech Product Manager, Digital Banking Analyst, Payment Specialist", advice: "Perfect blend of finance and technology without being a pure coding degree.", isDefault: true },
+      { major: "Accounting (المحاسبة)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Advanced Financial Accounting, Auditing, and Cost Accounting.", nature: "60% Practical financial statements & 40% IFRS standards", jobs: "External Auditor (Big 4), Financial Accountant, Tax Specialist", advice: "UOB Accounting graduates are heavily recruited by PwC, KPMG, EY, and Deloitte in Bahrain.", isDefault: true },
+      { major: "Accounting & Finance (المحاسبة والتمويل)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Taxation, Audit simulations, and accounting software projects.", nature: "80% Practical accounting cases & 20% Theory", jobs: "Management Accountant, Internal Auditor, Financial Controller", advice: "Gives great exemptions toward ACCA and CPA professional certifications.", isDefault: true },
+      { major: "Accounting & Finance (المحاسبة والتمويل)", uni: "British University of Bahrain (BUB)", status: "Graduate", year: "2025", hardest: "Corporate reporting and financial risk coursework.", nature: "65% Practical analysis & 35% Theory", jobs: "Financial Analyst, Auditor, Corporate Accountant", advice: "Strong UK curriculum with solid ACCA exemptions.", isDefault: true },
+      { major: "Business Administration & Management (إدارة الأعمال)", uni: "University of Technology Bahrain (UTB)", status: "Graduate", year: "2025", hardest: "Strategic Management and fast-paced 3-trimester coursework.", nature: "60% Case studies/presentations & 40% Theory", jobs: "Operations Coordinator, Business Development Officer, Entrepreneur", advice: "You can graduate faster thanks to the trimester system if you stay organized.", isDefault: true },
+      { major: "Business Administration & Management (إدارة الأعمال)", uni: "University College of Bahrain (UCB)", status: "Current Student", year: "2026", hardest: "Operations management and quantitative business methods.", nature: "55% Practical projects & 45% Theory", jobs: "Business Analyst, Account Manager, Startup Founder", advice: "Small classes make it easy to network with professors and local business speakers.", isDefault: true },
+      { major: "International Business (الأعمال الدولية)", uni: "Royal University for Women (RUW)", status: "Senior Student", year: "2026", hardest: "Global trade economics and cross-cultural negotiation projects.", nature: "60% Case studies & 40% Theory", jobs: "Export/Import Coordinator, Global Brand Specialist, Trade Analyst", advice: "Great if you want to work in multinational companies across the GCC.", isDefault: true },
+
+      // --- 61 to 70: Marketing, Logistics, HR, Media ---
+      { major: "Marketing & Digital Media (التسويق والإعلام الرقمي)", uni: "American University of Bahrain (AUBH)", status: "Graduate", year: "2025", hardest: "Data-driven marketing analytics and full brand launch campaigns.", nature: "75% Practical campaigns & 25% Consumer behavior theory", jobs: "Digital Marketing Specialist, Brand Manager, Social Media Strategist", advice: "Run real Instagram/TikTok ad campaigns for student clubs to build real metrics.", isDefault: true },
+      { major: "Marketing & Digital Media (التسويق والإعلام الرقمي)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Market research fieldwork and client agency pitches.", nature: "85% Practical projects & 15% Theory", jobs: "Marketing Executive, Content Strategist, PR & Brand Coordinator", advice: "You graduate with real client campaigns already in your CV.", isDefault: true },
+      { major: "International Logistics Management (إدارة اللوجستيات)", uni: "Bahrain Polytechnic", status: "Graduate", year: "2025", hardest: "Supply chain optimization, maritime freight laws, and ERP logistics.", nature: "80% Practical industry simulations & 20% Theory", jobs: "Supply Chain Coordinator, Procurement Officer, Port/Aviation Logistics", advice: "One of the highest employment-rate majors in Bahrain due to Khalifa Bin Salman Port and DHL/Aramex hubs.", isDefault: true },
+      { major: "Human Resource Management (إدارة الموارد البشرية)", uni: "Gulf University", status: "Graduate", year: "2025", hardest: "Bahrain Labor Law applications and organizational behavior research.", nature: "60% Practical HR simulations & 40% Theory", jobs: "HR Specialist, Talent Acquisition Officer, Training & Development", advice: "Learn Bahrain Labor Law inside out—every HR interview asks about it.", isDefault: true },
+      { major: "Human Resource Management (إدارة الموارد البشرية)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "Performance management systems and workplace conflict resolution.", nature: "80% Practical roleplays/projects & 20% Theory", jobs: "HR Business Partner, Recruitment Specialist, People Operations", advice: "Strong communication skills and empathy will make you shine here.", isDefault: true },
+      { major: "Business Analytics (تحليلات الأعمال)", uni: "University of Bahrain (UOB)", status: "Current Student", year: "2026", hardest: "Predictive statistics, R/Python programming, and data visualization.", nature: "70% Data analysis labs & 30% Business theory", jobs: "Business Analyst, Data Consultant, Operations Analyst", advice: "Combines business sense with technical data tools—very future-proof.", isDefault: true },
+      { major: "Mass Communication & Media (الإعلام والعلاقات العامة)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "TV/Radio studio production deadlines and investigative journalism.", nature: "65% Studio & field production, 35% Media theory", jobs: "PR Specialist, TV/Radio Presenter, Corporate Communications", advice: "Get involved in university media productions and build a video showreel.", isDefault: true },
+      { major: "Mass Communication & Media (الإعلام والعلاقات العامة)", uni: "Ahlia University", status: "Senior Student", year: "2026", hardest: "Crisis communication campaigns and multimedia editing.", nature: "70% Practical production & 30% Theory", jobs: "Public Relations Officer, Digital Content Producer, Event Manager", advice: "Intern at media agencies or corporate PR departments in Manama.", isDefault: true },
+      { major: "Film & Animation (الأفلام والرسوم المتحركة)", uni: "Bahrain Polytechnic", status: "Senior Student", year: "2026", hardest: "3D rigging/rendering and producing a short film from script to screen.", nature: "90% Practical film & animation studio", jobs: "3D Animator, Video Editor, Film Director, VFX Artist", advice: "Start building your animation/film reel from year one—studios hire based on your reel.", isDefault: true },
+      { major: "Web Media & Creative Media (إعلام الويب والإعلام الإبداعي)", uni: "University College of Bahrain (UCB)", status: "Current Student", year: "2026", hardest: "Interactive web storytelling and digital video production.", nature: "75% Practical media creation & 25% Theory", jobs: "Digital Media Producer, Social Media Manager, Creative Content Creator", advice: "Combine photography, video editing, and copywriting to become a complete creator.", isDefault: true },
+
+      // --- 71 to 80: Humanities, Education, Sciences & Tourism ---
+      { major: "English Language & Literature (اللغة الإنجليزية وآدابها)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Phonetics, Syntax, Literary Criticism, and heavy reading loads.", nature: "25% Practical translation/writing & 75% Literature & linguistics", jobs: "Translator, Content Writer, English Teacher, Corporate Communications", advice: "Improve your academic essay writing early and read widely.", isDefault: true },
+      { major: "English Language & Literature (اللغة الإنجليزية وآدابها)", uni: "Arab Open University (AOU)", status: "Senior Student", year: "2026", hardest: "Applied linguistics and independent research papers.", nature: "30% Workshops & 70% Reading/analysis", jobs: "Bilingual Editor, Translator, Educator", advice: "Flexible schedule makes it great if you are also teaching or tutoring.", isDefault: true },
+      { major: "Education & Teaching (التربية والتعليم)", uni: "Bahrain Teacher College (BTC)", status: "Graduate", year: "2025", hardest: "Teaching practicum in government schools and lesson planning.", nature: "65% Classroom teaching practice & 35% Pedagogy theory", jobs: "Ministry of Education Teacher (Guaranteed career track), Curriculum Designer", advice: "BTC gives monthly student stipends and direct placement in Bahrain schools—amazing option if you love teaching.", isDefault: true },
+      { major: "Psychology & Sociology (علم النفس وعلم الاجتماع)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Psychological research statistics, clinical assessment, and case studies.", nature: "35% Field research/counseling & 65% Theory", jobs: "School Counselor, HR Specialist, Social Researcher, Mental Health Advocate", advice: "Great foundation for HR, counseling, or pursuing a Master's in Clinical Psychology.", isDefault: true },
+      { major: "Mathematics & Actuarial Science (الرياضيات والعلوم الاكتوارية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Real Analysis, Abstract Algebra, and Actuarial Probability models.", nature: "40% Computational modeling & 60% Pure/applied math", jobs: "Actuary (Insurance/Banking), Risk Analyst, Quantitative Analyst", advice: "Very rare and high-paying specialty in Bahrain's insurance and banking sector.", isDefault: true },
+      { major: "Physics, Chemistry & Biology (العلوم الأساسية)", uni: "University of Bahrain (UOB)", status: "Senior Student", year: "2026", hardest: "Organic Chemistry labs, Quantum Physics, and Molecular Biology.", nature: "60% Scientific labs & 40% Theory", jobs: "Lab Chemist (Bapco/Alba), Quality Control Analyst, Science Educator", advice: "Lab reports require strict accuracy—never leave them to the night before.", isDefault: true },
+      { major: "Physical Education (التربية الرياضية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Exercise physiology, biomechanics, and practical athletic assessments.", nature: "70% Practical sports & fitness training, 30% Sports science", jobs: "PE Teacher, Athletic Coach, Sports Academy Director", advice: "Stay physically active and maintain good fitness across all semesters.", isDefault: true },
+      { major: "Tourism (السياحة)", uni: "University of Bahrain (UOB)", status: "Current Student", year: "2026", hardest: "Tourism economics, destination marketing, and event management.", nature: "55% Field visits/hospitality projects & 45% Theory", jobs: "Tourism Development Officer, Hotel/Event Manager, Aviation & Travel", advice: "With Bahrain's growing tourism and exhibition sector, internships at hotels and Bahrain Expo open great doors.", isDefault: true },
+      { major: "Arabic Language & Islamic Studies (اللغة العربية والدراسات الإسلامية)", uni: "University of Bahrain (UOB)", status: "Graduate", year: "2025", hardest: "Classical Arabic grammar (النحو والصرف) and Usul al-Fiqh.", nature: "20% Practical rhetoric/research & 80% Classical texts", jobs: "Arabic/Islamic Teacher, Sharia Researcher, Proofreader & Editor", advice: "Strong command of classical Arabic opens doors in education, media, and Sharia auditing.", isDefault: true },
+      { major: "Automotive Engineering (هندسة السيارات)", uni: "Gulf University", status: "Senior Student", year: "2026", hardest: "Internal combustion thermodynamics, vehicle dynamics, and diagnostics.", nature: "75% Automotive workshop labs & 25% Engineering theory", jobs: "Automotive Service Engineer, Fleet Manager, Motorsport Technician", advice: "Unique major in Bahrain—take advantage of BIC (Bahrain International Circuit) internships!", isDefault: true }
     ];
 
     function getUserOpinions() {
@@ -318,37 +277,48 @@
       const selectedMajor = document.getElementById('majorFilter').value;
       const container = document.getElementById('reviewsContainer');
       const countEl = document.getElementById('opinionsCount');
+      const isAr = localStorage.getItem('pathFinderLang') === 'ar';
       
       const userList = getUserOpinions().map((item, i) => ({ ...item, realIndex: i, isDefault: false }));
       const all = [...userList, ...defaultOpinions];
 
       const filtered = selectedMajor === 'all' ? all : all.filter(op => op.major === selectedMajor);
 
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Experience' : 'Experiences'}`;
+      countEl.textContent = isAr
+        ? `عرض ${filtered.length} تجربة طلابية`
+        : `${filtered.length} ${filtered.length === 1 ? 'Experience' : 'Experiences'}`;
       container.innerHTML = '';
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-card">No student opinions posted for this major yet.<br>Click "Share Experience" to add yours!</div>`;
+        container.innerHTML = `<div class="empty-card">${
+          isAr
+            ? 'لا توجد تجارب منشورة لهذا التخصص بعد.<br>اضغط على "شارك تجربتك" لإضافة رأيك!'
+            : 'No student opinions posted for this major yet.<br>Click "Share Experience" to add yours!'
+        }</div>`;
         return;
       }
 
       filtered.forEach(op => {
         const card = document.createElement('div');
         card.className = 'opinion-card';
-        const delBtn = !op.isDefault ? `<button class="del-btn" onclick="deleteOne(${op.realIndex})">Delete ✕</button>` : '';
+        const delBtn = !op.isDefault ? `<button class="del-btn" onclick="deleteOne(${op.realIndex})">${isAr ? 'حذف ✕' : 'Delete ✕'}</button>` : '';
+        const uniBadge = op.uni ? `<span class="op-uni">🏛️ ${op.uni}</span>` : '';
 
         card.innerHTML = `
           <div class="op-header">
-            <span class="op-major">${op.major}</span>
-            <div style="display:flex; gap:6px; align-items:center;">
+            <div class="op-title-wrap">
+              <span class="op-major">${op.major}</span>
+              ${uniBadge}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
               <span class="op-badge">${op.status || 'Student'} • ${op.year || 'BH'}</span>
               ${delBtn}
             </div>
           </div>
-          ${op.hardest ? `<div class="op-detail"><strong>Hardest part:</strong> ${op.hardest}</div>` : ''}
-          ${op.nature ? `<div class="op-detail"><strong>Study nature:</strong> ${op.nature}</div>` : ''}
-          ${op.jobs ? `<div class="op-detail"><strong>Job market:</strong> ${op.jobs}</div>` : ''}
-          <div class="op-advice">💡 <strong>Advice:</strong> ${op.advice}</div>
+          ${op.hardest ? `<div class="op-detail"><strong>${isAr ? 'أصعب جزء:' : 'Hardest part:'}</strong> ${op.hardest}</div>` : ''}
+          ${op.nature ? `<div class="op-detail"><strong>${isAr ? 'طبيعة الدراسة:' : 'Study nature:'}</strong> ${op.nature}</div>` : ''}
+          ${op.jobs ? `<div class="op-detail"><strong>${isAr ? 'سوق العمل:' : 'Job market:'}</strong> ${op.jobs}</div>` : ''}
+          <div class="op-advice">💡 <strong>${isAr ? 'نصيحة:' : 'Advice:'}</strong> ${op.advice}</div>
         `;
         container.appendChild(card);
       });
@@ -432,6 +402,7 @@
     body.dark-mode { background-color: #121212 !important; color: #f1f3f5 !important; }
     body.dark-mode .opinion-card, body.dark-mode .empty-card { background-color: #1e1e24 !important; color: #f1f3f5 !important; border-color: #2b2d42 !important; }
     body.dark-mode .op-header { border-bottom-color: #2b2d42 !important; }
+    body.dark-mode .op-uni { background-color: #3a1d24 !important; color: #ff758f !important; }
     body.dark-mode .op-badge { background-color: #2b2d42 !important; border-color: #3a3d56 !important; color: #ced4da !important; }
     body.dark-mode .op-detail { color: #ced4da !important; }
     body.dark-mode .op-detail strong { color: #ffffff !important; }
@@ -446,6 +417,6 @@
   <script>
     if (localStorage.getItem('pathFinderDark') === 'true') document.body.classList.add('dark-mode');
   </script>
-<script src="lang.js"></script>
+  <script src="lang.js"></script>
 </body>
 </html>
