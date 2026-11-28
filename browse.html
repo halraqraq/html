@@ -615,35 +615,70 @@
       var feeSelect = document.getElementById('feeFilter').value;
 
       var cards = document.querySelectorAll('.uni-card');
-      var visibleCount = 0;
+      var visibleUniCount = 0;
+      var totalMatchedMajors = 0;
+      var isAr = localStorage.getItem('pathFinderLang') === 'ar';
 
       cards.forEach(function(card) {
         var title = card.querySelector('.uni-title').textContent.toLowerCase();
-        var majorsText = card.querySelector('.majors-list').textContent.toLowerCase();
         var cardType = card.getAttribute('data-type');
         var cardLang = card.getAttribute('data-lang');
         var cardFee = card.getAttribute('data-fee');
 
         var matchUni = title.indexOf(uniInput) > -1;
-        var matchMajor = majorInput === '' || majorsText.indexOf(majorInput) > -1;
         var matchLang = langSelect === 'all' || cardLang.indexOf(langSelect) > -1;
         var matchType = typeSelect === 'all' || cardType === typeSelect;
         var matchFee = feeSelect === 'all' || cardFee === feeSelect;
 
+        var majorItems = card.querySelectorAll('.majors-list li');
+        var uniMatchedMajorsCount = 0;
+
+        majorItems.forEach(function(li) {
+          var majorText = li.textContent.toLowerCase();
+          if (majorInput === '' || majorText.indexOf(majorInput) > -1) {
+            li.style.display = 'block';
+            uniMatchedMajorsCount++;
+          } else {
+            li.style.display = 'none';
+          }
+        });
+
+        var matchMajor = majorInput === '' || uniMatchedMajorsCount > 0;
+
         if (matchUni && matchMajor && matchLang && matchType && matchFee) {
           card.style.display = 'block';
-          visibleCount++;
-          if (majorInput !== '') card.setAttribute('open', 'true');
+          visibleUniCount++;
+          totalMatchedMajors += uniMatchedMajorsCount;
+
+          var badge = card.querySelector('.view-badge');
+          if (majorInput !== '') {
+            card.setAttribute('open', 'true');
+            badge.textContent = isAr
+              ? uniMatchedMajorsCount + ' مطابق ▾'
+              : uniMatchedMajorsCount + ' Matched ▾';
+          } else {
+            badge.textContent = isAr ? 'التخصصات ▾' : 'Majors ▾';
+          }
         } else {
           card.style.display = 'none';
         }
       });
 
-      document.getElementById('resultsCount').textContent = visibleCount + ' Universities Found';
-      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+      if (majorInput !== '') {
+        document.getElementById('resultsCount').textContent = isAr
+          ? totalMatchedMajors + ' تخصص مطابق في ' + visibleUniCount + ' جامعات'
+          : totalMatchedMajors + ' Majors Found in ' + visibleUniCount + ' Universities';
+      } else {
+        document.getElementById('resultsCount').textContent = isAr
+          ? 'تم العثور على ' + visibleUniCount + ' جامعات'
+          : visibleUniCount + ' Universities Found';
+      }
+
+      document.getElementById('noResults').style.display = visibleUniCount === 0 ? 'block' : 'none';
     }
 
     function resetFilters() {
+      var isAr = localStorage.getItem('pathFinderLang') === 'ar';
       document.getElementById('uniSearch').value = '';
       document.getElementById('majorSearch').value = '';
       document.getElementById('langFilter').value = 'all';
@@ -653,9 +688,15 @@
       document.querySelectorAll('.uni-card').forEach(card => {
         card.style.display = 'block';
         card.removeAttribute('open');
+        card.querySelector('.view-badge').textContent = isAr ? 'التخصصات ▾' : 'Majors ▾';
+        card.querySelectorAll('.majors-list li').forEach(li => {
+          li.style.display = 'block';
+        });
       });
 
-      document.getElementById('resultsCount').textContent = '16 Universities Available';
+      document.getElementById('resultsCount').textContent = isAr
+        ? '16 جامعة متوفرة'
+        : '16 Universities Available';
       document.getElementById('noResults').style.display = 'none';
     }
 
