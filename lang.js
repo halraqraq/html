@@ -88,9 +88,18 @@
     "🔄 Retake Quiz": "🔄 إعادة الاختبار",
 
     // more.html
-    "Settings & More": "الإعدادات والمزيد",
+    "More & Support": "المزيد والدعم الفني",
+    "🎨 Appearance & Language": "🎨 المظهر واللغة",
     "Dark Mode": "الوضع الليلي",
-    "Language (عربي / EN)": "اللغة (عربي / EN)"
+    "Switch between light & dark theme": "التبديل بين الوضع الفاتح والداكن",
+    "Language": "اللغة",
+    "Switch between Arabic & English": "التبديل بين العربية والإنجليزية",
+    "📞 Technical Support & Contact": "📞 الدعم الفني والتواصل",
+    "📱 Support Phone": "📱 هاتف الدعم",
+    "💬 WhatsApp Helpdesk": "💬 واتساب المساعدة",
+    "✉️ Email Support": "✉️ البريد الإلكتروني",
+    "ℹ️ About Path Finder BH": "ℹ️ عن Path Finder BH",
+    "An interactive guide built to help high school students in Bahrain explore 16 universities, 170+ majors, admission deadlines, campus tours, and real student reviews.": "دليل تفاعلي صُمم لمساعدة طلبة الثانوية في البحرين على استكشاف 16 جامعة، وأكثر من 170 تخصصاً، ومواعيد القبول، والجولات الافتراضية، وآراء الطلبة الحقيقية."
   };
 
   const placeholders = {
@@ -111,7 +120,6 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     if (lang === "ar") {
-      // Translate text nodes
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
       let node;
       while ((node = walker.nextNode())) {
@@ -120,7 +128,6 @@
           node.nodeValue = node.nodeValue.replace(trimmed, dictionary[trimmed]);
         }
       }
-      // Translate input placeholders
       document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
         const ph = el.getAttribute("placeholder");
         if (placeholders[ph]) {
