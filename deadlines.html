@@ -35,7 +35,7 @@
     .date-label { color: #6c757d; font-weight: 600; white-space: nowrap; }
     .date-value { color: #2b2d42; font-weight: 700; text-align: right; }
 
-    .card-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6c757d; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6c757d; gap: 8px; }
     .apply-link { color: #d90429; text-decoration: none; font-weight: 700; font-size: 12.5px; background: #fff0f3; padding: 6px 12px; border-radius: 10px; transition: 0.2s; white-space: nowrap; }
     .apply-link:hover { background: #d90429; color: #ffffff; }
 
@@ -63,7 +63,7 @@
 
     <div class="results-info">
       <span id="countLabel">Showing 16 universities</span>
-      <span>Verified Official Dates</span>
+      <span>Official Published Dates</span>
     </div>
 
     <div class="deadlines-list" id="deadlinesContainer"></div>
@@ -84,17 +84,17 @@
         sector: "Public • Sakhir & Isa Town",
         status: "closed",
         statusText: "Closed",
-        window: "Annual Intake (Opens Summer 2027)",
-        intake: "Fall 2027/2028 Cycle",
+        window: "Last Cycle Ended: 10/08/2026",
+        intake: "Next Annual Intake: Summer 2027",
         url: "https://www.uob.edu.bh/"
       },
       {
         name: "Bahrain Polytechnic",
         sector: "Public • Isa Town",
         status: "open",
-        statusText: "Open (Diploma)",
-        window: "10 Nov – 20 Dec 2026 (Bachelor: Jan–May)",
-        intake: "Sem 2 Apprenticeship / Fall Bachelor",
+        statusText: "Open Now",
+        window: "10/11/2026 – 20/12/2026 (Apprenticeship)",
+        intake: "Bachelor Cycle: Jan – May 2027",
         url: "https://www.polytechnic.bh/"
       },
       {
@@ -102,7 +102,7 @@
         sector: "Private • Salmabad",
         status: "open",
         statusText: "Open Now",
-        window: "Rolling Admission (3 Trimesters/Year)",
+        window: "Open Year-Round (3 Trimesters/Year)",
         intake: "Next Trimester Intake",
         url: "https://www.utb.edu.bh/"
       },
@@ -110,9 +110,9 @@
         name: "Arabian Gulf University (AGU)",
         sector: "Public (GCC) • Manama",
         status: "soon",
-        statusText: "Reg: 10 Jan",
-        window: "10 Jan – 14 Jan 2027 (New Intake: Summer)",
-        intake: "Sem 2 Registration / Fall 2027",
+        statusText: "10/01/2027",
+        window: "10/01/2027 – 14/01/2027 (Sem 2 Reg)",
+        intake: "New Medical Intake: Jul – Aug 2027",
         url: "https://www.agu.edu.bh/"
       },
       {
@@ -120,7 +120,7 @@
         sector: "Private • Busaiteen",
         status: "open",
         statusText: "Open Now",
-        window: "Medicine: 31 Jan 2027 | Nursing: Rolling",
+        window: "MD Deadline: 31/01/2027 | Nursing: Open",
         intake: "September 2027 Intake",
         url: "https://www.rcsi.com/bahrain/"
       },
@@ -129,8 +129,8 @@
         sector: "Private • Riffa",
         status: "open",
         statusText: "Open Now",
-        window: "Open until 24 Jan 2027 (Ext: 4 Feb)",
-        intake: "Spring Semester (Starts 24 Jan 2027)",
+        window: "Until 24/01/2027 (Ext: 04/02/2027)",
+        intake: "Spring Semester (Starts 24/01/2027)",
         url: "https://aubh.edu.bh/"
       },
       {
@@ -147,7 +147,7 @@
         sector: "Private • Manama",
         status: "open",
         statusText: "Open Now",
-        window: "Open until Jan 2027 (Subject to seats)",
+        window: "Open until Mid-January 2027",
         intake: "Second (Spring) Semester 2027",
         url: "https://www.ahlia.edu.bh/"
       },
@@ -174,8 +174,8 @@
         sector: "Private • A'ali",
         status: "open",
         statusText: "Open Now",
-        window: "15 Nov 2026 – 18 Feb 2027",
-        intake: "Second Semester (Starts 14 Feb 2027)",
+        window: "15/11/2026 – 18/02/2027",
+        intake: "Classes Start: 14/02/2027",
         url: "https://www.aou.org.bh/"
       },
       {
@@ -183,7 +183,7 @@
         sector: "Semi-Government • Bahrain Bay",
         status: "open",
         statusText: "Open Now",
-        window: "24 Nov 2026 – 31 Aug 2027",
+        window: "24/11/2026 – 31/08/2027",
         intake: "September 2027 Intake (AY 2027/2028)",
         url: "https://www.bibf.com/"
       },
@@ -192,7 +192,7 @@
         sector: "Private • Saar",
         status: "open",
         statusText: "Always Open",
-        window: "Rolling Admission (Jan & Sep Intakes)",
+        window: "Rolling Admission (01/2027 & 09/2027)",
         intake: "January 2027 / September 2027",
         url: "https://www.bub.bh/"
       },
@@ -201,8 +201,8 @@
         sector: "Private • Saar",
         status: "open",
         statusText: "Open Now",
-        window: "15 Nov 2026 – 4 Feb 2027",
-        intake: "Spring Semester (Starts 4 Feb 2027)",
+        window: "15/11/2026 – 04/02/2027",
+        intake: "Spring Semester (Starts 04/02/2027)",
         url: "https://www.ucb.edu.bh/"
       },
       {
@@ -210,7 +210,7 @@
         sector: "Private • Riffa",
         status: "open",
         statusText: "Open Now",
-        window: "Open for Spring 2026/2027 Intake",
+        window: "Open until Early February 2027",
         intake: "Second (Spring) Semester 2027",
         url: "https://www.ruw.edu.bh/"
       },
@@ -219,8 +219,8 @@
         sector: "Private • Saar",
         status: "open",
         statusText: "Open Now",
-        window: "Business/Law: Jan 2027 | CS: Apr 2027",
-        intake: "Semester 2 (25 Jan / 18 Apr 2027)",
+        window: "Starts: 25/01/2027 (Biz/Law) | 18/04/2027 (CS)",
+        intake: "Semester 2 (2027 Intakes)",
         url: "https://www.eub.edu.bh/"
       }
     ];
@@ -262,12 +262,12 @@
               <span class="badge ${badgeClass}">${u.statusText}</span>
             </div>
             <div class="date-box">
-              <span class="date-label">📅 Registration:</span>
+              <span class="date-label">📅 Dates:</span>
               <span class="date-value">${u.window}</span>
             </div>
             <div class="card-bottom">
               <span>🎓 ${u.intake}</span>
-              <a href="${u.url}" target="_blank" class="apply-link">Admission Portal ↗</a>
+              <a href="${u.url}" target="_blank" class="apply-link">University Website ↗</a>
             </div>
           </div>
         `;
